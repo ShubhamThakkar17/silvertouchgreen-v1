@@ -365,8 +365,8 @@
       var lx = p.side === "r" ? 16 : -16 - w;
       var label = p.label.replace(/&/g, "&amp;");
       pinOut += '<a class="hz-pin" href="' + p.href + '" aria-label="' + label + ': see this solution" transform="translate(' + p.x + " " + p.y + ')"><g class="hz-pin-in">' +
-        '<circle r="9" fill="#ffc400"><animate attributeName="r" values="8;22" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.2s" repeatCount="indefinite"/></circle>' +
-        '<circle r="7" fill="#ffc400" stroke="' + INK + '" stroke-width="1.6"/>' +
+        '<circle r="9" fill="#ffd64d"><animate attributeName="r" values="8;22" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".7;0" dur="2.2s" repeatCount="indefinite"/></circle>' +
+        '<circle r="7" fill="#ffd64d" stroke="' + INK + '" stroke-width="1.6"/>' +
         '<rect class="lbl" x="' + lx + '" y="-15" width="' + w + '" height="30" rx="15"/>' +
         '<rect class="hit" x="' + (Math.min(lx, -30) - 8) + '" y="-30" width="' + (w + 54) + '" height="60" rx="30"/>' +
         '<text x="' + (lx + 15) + '" y="5">' + label + "</text></g></a>";

@@ -29,10 +29,12 @@
   --brand-green: #298d22; /* logo green: marks, illustration fills and large type */
   --green: #1c6a17; /* the same hue, deepened so buttons and small text pass WCAG AA */
   --green-deep: #0c3812;
-  /* Highlights and calls to action: brand gold #FFC400, the midpoint of the group gradient,
-     one shade lighter than the bolt. The logo itself keeps its #FFB100 bolt (--lg-bolt). */
-  --amber: #ffc400;
-  --amber-soft: rgba(255, 196, 0, 0.45);
+  /* Highlights and calls to action: a light tint of brand gold #FFC400 (the midpoint of the
+     group gradient). Primary buttons fade from a lighter tint into the gold itself.
+     The logo keeps its own #FFB100 bolt (--lg-bolt) and is never shaded. */
+  --amber: #ffd64d;
+  --amber-soft: rgba(255, 214, 77, 0.55);
+  --amber-grad: linear-gradient(90deg, #ffe07a 0%, #ffc400 100%);
   --sun: #ffc400; /* brand gold */
   --water: #3a9ccf;
   --wind: #47c2b1;
@@ -2959,6 +2961,8 @@ h4 {
   --fg: var(--ink);
   --chip: var(--ink);
   --chip-fg: var(--amber);
+  background: var(--amber-grad);
+  border-color: #ffd24a;
 }
 .btn--white {
   --bg: var(--white);
