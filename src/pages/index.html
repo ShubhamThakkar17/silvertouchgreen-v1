@@ -626,7 +626,7 @@
             <span class="tag" data-reveal><b>04</b><span>Primary focus areas</span></span>
             <h2 id="focus-title" class="h-section split">What we are <span class="accent">building today</span></h2>
           </div>
-          <p class="lede" data-reveal style="max-width:42ch">Our primary focus is commercial and industrial solar and renewable energy projects for government facilities, alongside hybrid solar-wind and floating solar.</p>
+          <p class="lede" data-reveal style="max-width:42ch">Commercial and industrial solar, government projects, hybrid solar-wind and floating solar, all delivered by our team today.</p>
         </div>
 
         <div class="focus-grid">
@@ -681,13 +681,74 @@
               <text x="70" y="146" text-anchor="middle" class="mut t7">Utility-scale array</text>
             </svg>
           </article>
+
+          <article class="focus-card" data-reveal>
+            <div>
+              <span class="status"><span class="pulse"></span>Active now</span>
+              <h3>Hybrid Solar + Wind</h3>
+              <p>Solar and wind systems planned together around local conditions, energy requirements and storage needs, for sites where both resources are favourable.</p>
+            </div>
+            <svg class="ill" viewBox="0 0 220 150" aria-hidden="true">
+              <circle cx="24" cy="22" r="8" class="yf" />
+              <g class="spin" style="animation-duration:20s"><circle cx="24" cy="22" r="13" fill="none" stroke="var(--sun)" stroke-dasharray="2 3.5" /></g>
+              <path class="l" d="M6 132 H214" />
+              <!-- ground-mount array -->
+              <g>
+                <rect class="pv glint" width="18" height="6" transform="translate(12 104) rotate(-18)" /><rect class="pv glint" width="18" height="6" transform="translate(34 104) rotate(-18)" style="--d:.15s" /><rect class="pv glint" width="18" height="6" transform="translate(56 104) rotate(-18)" style="--d:.3s" /><rect class="pv glint" width="18" height="6" transform="translate(78 104) rotate(-18)" style="--d:.45s" />
+                <rect class="pv glint" width="20" height="7" transform="translate(8 126) rotate(-18)" style="--d:.6s" /><rect class="pv glint" width="20" height="7" transform="translate(32 126) rotate(-18)" style="--d:.75s" /><rect class="pv glint" width="20" height="7" transform="translate(56 126) rotate(-18)" style="--d:.9s" /><rect class="pv glint" width="20" height="7" transform="translate(80 126) rotate(-18)" style="--d:1.05s" />
+              </g>
+              <!-- turbines -->
+              <path class="l" d="M148 132 L150.5 46 L153 132 Z" />
+              <g class="l"><path d="M150.5 46 V20 M150.5 46 L173 59 M150.5 46 L128 59" /><animateTransform attributeName="transform" type="rotate" from="0 150.5 46" to="360 150.5 46" dur="5s" repeatCount="indefinite" /></g>
+              <circle cx="150.5" cy="46" r="2.6" class="gf" />
+              <path class="l" d="M192 132 L194 70 L196 132 Z" />
+              <g class="l"><path d="M194 70 V52 M194 70 L209.6 79 M194 70 L178.4 79" /><animateTransform attributeName="transform" type="rotate" from="40 194 70" to="400 194 70" dur="4s" repeatCount="indefinite" /></g>
+              <circle cx="194" cy="70" r="2.2" class="gf" />
+              <path class="m d" d="M44 34 C 70 40, 100 30, 128 40" />
+              <text x="52" y="146" text-anchor="middle" class="mut t7">Solar array</text>
+              <text x="172" y="146" text-anchor="middle" class="mut t7">Wind turbines</text>
+            </svg>
+          </article>
+
+          <article class="focus-card" data-reveal style="--i:1">
+            <div>
+              <span class="status"><span class="pulse"></span>Active now</span>
+              <h3>Floating Solar</h3>
+              <p>Solar arrays on reservoirs, holding ponds and industrial water bodies, generating clean electricity where land is scarce or expensive.</p>
+            </div>
+            <svg class="ill" viewBox="0 0 220 150" aria-hidden="true">
+              <defs><clipPath id="focus-fpv-water"><path d="M48 96 H220 V150 H64 Z" /></clipPath></defs>
+              <circle cx="196" cy="22" r="8" class="yf" />
+              <g class="spin" style="animation-duration:20s"><circle cx="196" cy="22" r="13" fill="none" stroke="var(--sun)" stroke-dasharray="2 3.5" /></g>
+              <!-- shore with inverter -->
+              <path class="f" d="M6 132 V96 H40 L58 132 Z" />
+              <rect class="f" x="12" y="78" width="18" height="18" rx="2" />
+              <path class="l g" d="M17 87 h3 l-2 4 h4" />
+              <path class="l g flow" d="M30 90 C 48 92, 60 94, 70 96" />
+              <!-- water -->
+              <g clip-path="url(#focus-fpv-water)">
+                <path class="l w wave" d="M50 104 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" />
+                <path class="l w wave" d="M56 120 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" style="--d:-2s" />
+                <path class="l w wave" d="M60 136 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" style="--d:-4s" />
+              </g>
+              <!-- floating panels with moorings -->
+              <g class="bob"><rect class="f" x="70" y="96" width="24" height="5" rx="2" /><rect class="pv glint" width="22" height="6" transform="translate(71 92) rotate(-14)" /></g>
+              <g class="bob" style="--d:-.6s"><rect class="f" x="100" y="96" width="24" height="5" rx="2" /><rect class="pv glint" width="22" height="6" transform="translate(101 92) rotate(-14)" style="--d:.3s" /></g>
+              <g class="bob" style="--d:-1.2s"><rect class="f" x="130" y="96" width="24" height="5" rx="2" /><rect class="pv glint" width="22" height="6" transform="translate(131 92) rotate(-14)" style="--d:.6s" /></g>
+              <g class="bob" style="--d:-1.8s"><rect class="f" x="160" y="96" width="24" height="5" rx="2" /><rect class="pv glint" width="22" height="6" transform="translate(161 92) rotate(-14)" style="--d:.9s" /></g>
+              <path class="m d" d="M70 101 L64 142 M184 101 L192 142" />
+              <path class="l" d="M60 142 h8 M188 142 h8" />
+              <text x="24" y="146" text-anchor="middle" class="mut t7">Shore</text>
+              <text x="128" y="146" text-anchor="middle" class="mut t7">Reservoir</text>
+            </svg>
+          </article>
         </div>
 
-        <div class="dev-wrap" data-reveal>
+        <div class="dev-wrap dev-wrap--single" data-reveal>
           <div>
-            <span class="status" style="background:var(--paper-2);color:var(--ink-2)"><span class="pulse" style="background:var(--sun)"></span>Expanding our portfolio</span>
+            <a href="#bess-launch" class="status status--launch"><span class="pulse"></span>Launching 2027</a>
             <h3>Ready for evolving power grids</h3>
-            <p>To keep up with evolving power grids, we also deliver hybrid solar-wind systems and floating solar today, and are launching battery storage assembly in Dholera, Gujarat, in 2027.</p>
+            <p>To keep up with evolving power grids, we are launching Battery Energy Storage System (BESS) assembly in Dholera, Gujarat, in 2027.</p>
           </div>
           <div class="dev-list">
             <div class="dev-item">
@@ -697,24 +758,6 @@
               </svg>
               <h4><a href="battery-storage.html" class="dev-link">Battery storage</a></h4>
               <div class="dev-bar"></div><a href="#bess-launch" class="mono" style="color:var(--green)">Assembly in Dholera &middot; 2027</a>
-            </div>
-            <div class="dev-item">
-              <svg class="ill" viewBox="0 0 44 44" aria-hidden="true">
-                <path class="l" d="M6 38 H38" /><path class="l" d="M30 38 V18" />
-                <g class="l"><path d="M30 18 V6 M30 18 L40.4 24 M30 18 L19.6 24" /><animateTransform attributeName="transform" type="rotate" from="0 30 18" to="360 30 18" dur="4s" repeatCount="indefinite" /></g>
-                <rect class="pv" width="16" height="5" transform="translate(5 32) rotate(-20)" />
-              </svg>
-              <h4><a href="hybrid-solar-wind.html" class="dev-link">Hybrid solar-wind systems</a></h4>
-              <div class="dev-bar is-live"></div><span class="mono is-live">Active now</span>
-            </div>
-            <div class="dev-item">
-              <svg class="ill" viewBox="0 0 44 44" aria-hidden="true">
-                <g class="bob"><rect class="pv" width="20" height="6" transform="translate(10 24) rotate(-15)" /><path class="l" d="M10 29 H32" /></g>
-                <path class="l w wave" d="M0 34 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0" />
-                <path class="l w wave" d="M0 40 q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0" style="--d:-2s" />
-              </svg>
-              <h4><a href="floating-solar.html" class="dev-link">Floating solar</a></h4>
-              <div class="dev-bar is-live"></div><span class="mono is-live">Active now</span>
             </div>
           </div>
         </div>

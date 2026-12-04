@@ -1246,6 +1246,13 @@ ul {
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
+/* One upcoming capability (battery storage, 2027) beside the active cards */
+.dev-wrap--single {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+.dev-wrap--single .dev-list {
+  grid-template-columns: 1fr;
+}
 .dev-item {
   background: rgba(255, 255, 255, 0.6);
   border: 1px solid var(--line);
@@ -1270,13 +1277,6 @@ ul {
   background: repeating-linear-gradient(-45deg, var(--paper-3) 0 6px, transparent 6px 12px), var(--paper-2);
   background-size: 17px 17px, auto;
   animation: stripes 1.2s linear infinite;
-}
-.dev-bar.is-live {
-  background: var(--brand-green);
-  animation: none;
-}
-.dev-item .mono.is-live {
-  color: var(--green);
 }
 .dev-item .mono {
   margin-top: 8px;
