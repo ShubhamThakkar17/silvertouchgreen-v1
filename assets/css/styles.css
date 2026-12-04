@@ -1271,6 +1271,13 @@ ul {
   background-size: 17px 17px, auto;
   animation: stripes 1.2s linear infinite;
 }
+.dev-bar.is-live {
+  background: var(--brand-green);
+  animation: none;
+}
+.dev-item .mono.is-live {
+  color: var(--green);
+}
 .dev-item .mono {
   margin-top: 8px;
   display: block;

@@ -69,7 +69,7 @@ The public company details (legal name, email, registered office, CIN, GSTIN) li
 | 01 | Core strengths | Factory with a rooftop array and load meter; civic building with a ground-mount array; delivery stages lighting up in sequence; a technology selector cycling through solar, wind and battery. |
 | 02 | About | Scroll-revealed statement, plus a site plan where the underutilised rooftop and the available land fill with modules as you scroll. |
 | 03 | Solutions | Five-panel accordion that opens on hover (desktop) or tap, and auto-advances until someone interacts: C&I solar (sun arc against a grid/solar supply mix), public sector (compliance stamps), BESS (day charging, night-shift discharging), hybrid (solar, wind and combined curves) and floating solar (bobbing arrays on water). |
-| 04 | Focus areas | Two active focus cards and three "in development" capabilities. |
+| 04 | Focus areas | Two primary focus cards, then hybrid solar-wind and floating solar (active now) and battery storage (assembly from 2027). |
 | 05 | Why us | Pinned scroll scene in which a tangle of six contractors resolves into one accountable hub, followed by six animated value cards. |
 | 06 | Process | Five stages joined by a progress line that draws as you scroll. |
 | 07 | Global vision | Dotted world map (Natural Earth land mask) with routes from India to the UK and Asia-Pacific. |
