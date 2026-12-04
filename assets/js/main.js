@@ -98,7 +98,11 @@
   }
   toggle.addEventListener("click", function () { setMenu(!document.body.classList.contains("nav-open")); });
   $$("#mobile-menu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !document.body.classList.contains("nav-open")) return;
+    setMenu(false);
+    toggle.focus(); // back to the button that opened the menu
+  });
 
   // Solutions dropdown: opens on hover (mouse) or click/keyboard
   $$(".nav-drop").forEach(function (drop) {
@@ -137,7 +141,8 @@
     var label = $(".pt-label");
     var PAGE_NAMES = {
       "index.html": "Home", "about.html": "About us", "watts-up.html": "Watt's Up", "commercial-industrial-solar.html": "C&I solar EPC", "public-infrastructure.html": "Public infrastructure",
-      "battery-storage.html": "Battery storage", "hybrid-solar-wind.html": "Hybrid solar + wind", "floating-solar.html": "Floating solar"
+      "battery-storage.html": "Battery storage", "hybrid-solar-wind.html": "Hybrid solar + wind", "floating-solar.html": "Floating solar",
+      "privacy.html": "Privacy notice"
     };
     function fileOf(url) {
       var f = url.pathname.split("/").pop();

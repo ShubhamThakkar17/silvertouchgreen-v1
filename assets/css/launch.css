@@ -306,6 +306,9 @@
 }
 .lp-close {
   position: absolute;
+  /* Above the card copy: GSAP's entrance transforms put .lp-in's children on
+     their own layers, which otherwise paint over (and swallow clicks on) the button */
+  z-index: 2;
   top: 12px;
   right: 12px;
   width: 30px;
@@ -492,9 +495,25 @@ a.status:hover {
 }
 .sol-launch {
   display: inline-flex;
+  align-self: flex-start;
   align-items: center;
   gap: 8px;
   margin: 2px 0 14px;
+}
+/* Availability chips on the dark solutions band (QA-05) */
+.dark .status:not(.status--launch) {
+  background: rgba(214, 236, 206, 0.12);
+  color: #d6ecce;
+}
+.dark .status:not(.status--launch) .pulse {
+  background: #7fd46f;
+}
+.dark .status--dev {
+  background: rgba(255, 196, 0, 0.1);
+  color: #f4e2a6;
+}
+.dark .status--dev .pulse {
+  background: var(--sun);
 }
 
 @media (max-width: 1020px) {

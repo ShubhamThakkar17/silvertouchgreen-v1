@@ -24,7 +24,32 @@ import re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://www.silvertouchgreen.com"
-ORG_NAME = "Silver Touch Green RE Pvt Ltd"
+ORG_NAME = "Silver Touch Green RE Private Limited"
+
+# Public company details (footer, contact section, privacy notice, JSON-LD).
+# No phone number is published on purpose.
+ORG = {
+    "email": "info@silvertouchgreen.com",
+    "street": "100 Feet Ring, Prahlad Nagar Road, Jodhpur Char Rasta",
+    "locality": "Ahmedabad",
+    "region": "Gujarat",
+    "postcode": "380015",
+    "country": "IN",
+    "cin": "U26109GJ2026PTC185331",
+    "gstin": "24ABVCS4373D1Z1",
+}
+
+
+def org_values():
+    return {
+        "org_legal": esc(ORG_NAME),
+        "org_email": esc(ORG["email"]),
+        "org_address_html": f'{esc(ORG["street"])},<br />{esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
+        "org_address_text": f'{esc(ORG["street"])}, {esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
+        "org_cin": esc(ORG["cin"]),
+        "org_gstin": esc(ORG["gstin"]),
+    }
+
 
 # Which nav item each page highlights
 ACTIVE_KEYS = ["home", "about", "solutions", "ci", "public", "bess", "hybrid", "fpv", "news"]
@@ -39,6 +64,7 @@ CRUMBS = {
     "hybrid-solar-wind.html": "Hybrid solar + wind",
     "floating-solar.html": "Floating solar",
     "watts-up.html": "Watt's Up",
+    "privacy.html": "Privacy notice",
 }
 
 # ---------------------------------------------------------------- Watt's Up
@@ -129,8 +155,25 @@ def jsonld(meta, news):
     org = {
         "@type": "Organization",
         "@id": SITE + "/#org",
-        "name": ORG_NAME,
-        "alternateName": "Silver Touch Green RE",
+        "name": "Silver Touch Green RE",
+        "legalName": ORG_NAME,
+        "email": ORG["email"],
+        "taxID": ORG["gstin"],
+        "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": ORG["cin"]},
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": ORG["street"],
+            "addressLocality": ORG["locality"],
+            "addressRegion": ORG["region"],
+            "postalCode": ORG["postcode"],
+            "addressCountry": ORG["country"],
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": ORG["email"],
+            "areaServed": "IN",
+        },
         "url": SITE + "/",
         "logo": SITE + "/assets/img/logo-512.png",
         "description": "Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
@@ -225,6 +268,19 @@ def related_html(active):
     return '<div class="related">' + "".join(cards[:4]) + "</div>"
 
 
+def root_links(page):
+    """Make relative href/src values root-absolute. The 404 page is served at any
+    depth (/a/b/missing), where "assets/..." or "about.html" would not resolve."""
+    def fix(m):
+        url = m.group(2)
+        if re.match(r"(?:[a-z][a-z0-9+.-]*:|#|/)", url, re.I):
+            return m.group(0)
+        if url.startswith("./"):
+            url = url[2:]
+        return f'{m.group(1)}="/{url}"'
+    return re.sub(r'\b(href|src)="([^"]*)"', fix, page)
+
+
 def render(template, values):
     def sub(m):
         key = m.group(1)
@@ -254,16 +310,19 @@ def build():
             "title": meta["title"],
             "description": meta["description"],
             "slug": meta["slug"],
-            "home": "" if is_home else "index.html",
-            "home_link": "#top" if is_home else "index.html",
+            # Link the home page as ./ (not index.html) so it has one URL (QA-11)
+            "home": "" if is_home else "./",
+            "home_link": "#top" if is_home else "./",
+            "contact_href": "#contact" if "{{contact}}" in body else ("#contact" if is_home else "./#contact"),
             "contact_num": meta.get("contact_num", ""),
             "contact_title": meta.get("contact_title", ""),
             "contact_text": meta.get("contact_text", ""),
             "canonical": page_url(meta["file"]),
-            "og_image": SITE + "/assets/img/og-image.png",
+            "og_image": SITE + "/assets/img/og-image.jpg",
             "jsonld": jsonld(meta, news),
         }
         values.update(blocks)
+        values.update(org_values())
         metas.append(meta)
         for key in ACTIVE_KEYS:
             on = key == active or (key == "solutions" and active in SOLUTION_PAGES)
@@ -271,15 +330,21 @@ def build():
 
         values["related"] = related_html(active)
         values["contact"] = render(partials["contact"], values)
+        head = render(partials["head"], values)
+        if meta.get("noindex"):
+            head = head.replace('<meta name="robots" content="index, follow, max-image-preview:large" />', '<meta name="robots" content="noindex" />')
+            head = re.sub(r'\s*<link rel="canonical"[^>]*>', "", head)
         page = "".join([
-            render(partials["head"], values),
+            head,
             render(partials["header"], values),
             render(body, values),
             render(partials["footer"], values),
         ])
+        if meta.get("root_links"):
+            page = root_links(page)
         (ROOT / meta["file"]).write_text(page)
         built.append(meta["file"])
-    write_seo_files(metas)
+    write_seo_files([m for m in metas if not m.get("noindex")])
     write_rss(news)
     built += ["sitemap.xml", "robots.txt", "watts-up.xml"]
     return built

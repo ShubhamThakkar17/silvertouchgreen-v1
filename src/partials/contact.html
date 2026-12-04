@@ -6,6 +6,16 @@
             <span class="tag" data-reveal><b>{{contact_num}}</b><span>Start a conversation</span></span>
             <h2 id="contact-title" class="h-section split" style="margin-top:20px">{{contact_title}}</h2>
             <p class="lede" data-reveal>{{contact_text}}</p>
+            <dl class="contact-direct" data-reveal>
+              <div>
+                <dt class="mono">Email</dt>
+                <dd><a href="mailto:{{org_email}}">{{org_email}}</a></dd>
+              </div>
+              <div>
+                <dt class="mono">Registered office</dt>
+                <dd>{{org_legal}}<br />{{org_address_html}}</dd>
+              </div>
+            </dl>
             <div class="contact-visual" data-reveal>
               <svg class="ill" viewBox="0 0 460 170" aria-hidden="true">
                 <circle cx="56" cy="74" r="26" fill="none" stroke="var(--green)" stroke-width="1" opacity=".5">
@@ -37,23 +47,23 @@
               <div class="form-grid">
                 <div class="field">
                   <label for="f-name">Name</label>
-                  <input id="f-name" name="name" type="text" autocomplete="name" required />
-                  <span class="err" aria-live="polite"></span>
+                  <input id="f-name" aria-describedby="f-name-err" name="name" type="text" autocomplete="name" required />
+                  <span class="err" id="f-name-err" aria-live="polite"></span>
                 </div>
                 <div class="field">
                   <label for="f-company">Company</label>
-                  <input id="f-company" name="company" type="text" autocomplete="organization" required />
-                  <span class="err" aria-live="polite"></span>
+                  <input id="f-company" aria-describedby="f-company-err" name="company" type="text" autocomplete="organization" required />
+                  <span class="err" id="f-company-err" aria-live="polite"></span>
                 </div>
                 <div class="field">
                   <label for="f-email">Email</label>
-                  <input id="f-email" name="email" type="email" autocomplete="email" required />
-                  <span class="err" aria-live="polite"></span>
+                  <input id="f-email" aria-describedby="f-email-err" name="email" type="email" autocomplete="email" required />
+                  <span class="err" id="f-email-err" aria-live="polite"></span>
                 </div>
                 <div class="field">
                   <label for="f-phone">Phone</label>
-                  <input id="f-phone" name="phone" type="tel" autocomplete="tel" required />
-                  <span class="err" aria-live="polite"></span>
+                  <input id="f-phone" aria-describedby="f-phone-err" name="phone" type="tel" autocomplete="tel" required />
+                  <span class="err" id="f-phone-err" aria-live="polite"></span>
                 </div>
                 <div class="field full">
                   <label>Facility type <em>(optional)</em></label>
@@ -66,13 +76,13 @@
                 </div>
                 <div class="field">
                   <label for="f-location">Project location</label>
-                  <input id="f-location" name="location" type="text" placeholder="City, state / country" required />
-                  <span class="err" aria-live="polite"></span>
+                  <input id="f-location" aria-describedby="f-location-err" name="location" type="text" placeholder="City, state / country" required />
+                  <span class="err" id="f-location-err" aria-live="polite"></span>
                 </div>
                 <div class="field">
                   <label for="f-energy">Energy requirement</label>
-                  <input id="f-energy" name="energy" type="text" placeholder="e.g. monthly kWh or connected load" required />
-                  <span class="err" aria-live="polite"></span>
+                  <input id="f-energy" aria-describedby="f-energy-err" name="energy" type="text" placeholder="e.g. monthly kWh or connected load" required />
+                  <span class="err" id="f-energy-err" aria-live="polite"></span>
                 </div>
                 <div class="field full">
                   <label for="f-notes">Anything else? <em>(optional)</em></label>
@@ -80,7 +90,7 @@
                 </div>
               </div>
               <div class="form-foot">
-                <small>We use these details only to respond to your enquiry.</small>
+                <small>We use these details only to respond to your enquiry. See our <a href="privacy.html">privacy notice</a>.</small>
                 <p class="form-error" id="form-error" role="alert" hidden>We couldn't send your enquiry. Please check your connection and try again.</p>
                 <button type="submit" class="btn">
                   <span class="chip"><svg><use href="#i-arrow" /></svg></span>

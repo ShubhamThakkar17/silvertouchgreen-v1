@@ -11,7 +11,8 @@ const { chromium } = require("playwright");
   const og = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await og.goto("file://" + path.join(root, "tools/og/og.html"), { waitUntil: "networkidle" });
   await og.evaluate(() => document.fonts.ready);
-  await og.screenshot({ path: path.join(root, "assets/img/og-image.png") });
+  // JPEG keeps the share card small (~70 KB vs ~650 KB as PNG) so links unfurl quickly
+  await og.screenshot({ path: path.join(root, "assets/img/og-image.jpg"), type: "jpeg", quality: 84 });
 
   // Full-colour mark on white: the guidelines' version for light grounds
   async function markTile(size, markWidth, file) {
@@ -27,5 +28,5 @@ const { chromium } = require("playwright");
   await markTile(180, 140, "assets/img/apple-touch-icon.png");
 
   await browser.close();
-  console.log("wrote assets/img/og-image.png, assets/img/logo-512.png and assets/img/apple-touch-icon.png");
+  console.log("wrote assets/img/og-image.jpg, assets/img/logo-512.png and assets/img/apple-touch-icon.png");
 })();
