@@ -20,6 +20,7 @@ import html
 import json
 import pathlib
 import re
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
@@ -65,6 +66,9 @@ def org_values():
         "org_email": esc(ORG["email"]),
         "org_phone": esc(ORG["phone"]),
         "org_tel": "tel:" + re.sub(r"[^+\d]", "", ORG["phone"]),
+        # WhatsApp click-to-chat on the same number, with a short opening line filled in
+        "org_whatsapp": "https://wa.me/" + re.sub(r"\D", "", ORG["phone"])
+        + "?text=" + quote("Hello Silver Touch Green RE, I would like to discuss an energy project."),
         "org_address_html": f'{esc(ORG["street"])},<br />{esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_address_text": f'{esc(ORG["street"])}, {esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_cin": esc(ORG["cin"]),
@@ -202,7 +206,7 @@ def jsonld(meta, news):
         "logo": SITE + "/assets/img/logo-512.png",
         "description": "Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
         "areaServed": "IN",
-        "slogan": "Ideas. People. Solutions.",
+        "slogan": "Power in every hand.",
         "sameAs": [url for _, _, url, _ in SOCIAL],
     }
     if file == "index.html":

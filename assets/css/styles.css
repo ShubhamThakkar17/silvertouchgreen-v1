@@ -3138,7 +3138,8 @@ h4 {
   .hero-copy {
     align-items: stretch;
   }
-  .hero-pill {
+  .hero-pill,
+  .hero-tagline {
     align-self: flex-start;
   }
   .hero h1 {
@@ -3375,4 +3376,133 @@ h4 {
 }
 .footer-contact .social li + li {
   margin-top: 0;
+}
+
+/* ---------- Tagline "Power in every hand." ---------- */
+
+/* Hero: the tagline sits above the headline in a glass pill with the mark */
+.hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 18px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px -16px rgba(30, 80, 110, 0.5);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.hero-tagline .ht-mark {
+  width: 46px;
+  height: 28px;
+  flex: none;
+}
+.hero-tagline em {
+  font-style: normal;
+  color: var(--green);
+  background: linear-gradient(var(--amber-soft), var(--amber-soft)) 0 88% / 100% 0.32em no-repeat;
+}
+.footer-tagline {
+  margin-top: 20px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.footer-tagline em {
+  font-style: normal;
+  color: var(--amber);
+}
+.footer-tagline span[lang="gu"] {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--night-muted);
+  font-family: "Noto Sans Gujarati", "Gujarati Sangam MN", "Gujarati MT", Shruti, var(--font-sans);
+}
+
+/* ---------- Enquiry card: call / WhatsApp strip above the form ---------- */
+
+.form-card > .form-quick {
+  position: relative;
+  z-index: 1;
+}
+.form-quick {
+  margin-bottom: 22px;
+}
+.form-quick p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.form-quick .fq-num {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.fq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.fq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.fq-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+.fq-btn:hover,
+.fq-btn:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+}
+.fq-btn--wa {
+  background: #1a7f43;
+  border-color: #1a7f43;
+  color: var(--white);
+}
+.fq-btn--wa:hover,
+.fq-btn--wa:focus-visible {
+  background: #17703c;
+  border-color: #17703c;
+  color: var(--white);
+}
+.fq-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fq-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
 }
