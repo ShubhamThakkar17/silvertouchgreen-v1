@@ -37,7 +37,6 @@ assets/js/main.js       Diagram builders, scroll scenes, accordion, counters, fo
 assets/js/pages.js      Charts (SVG, hover tooltips, tab morphing), scroll stories, word reveals
 assets/js/vendor/       GSAP 3.12.5 + ScrollTrigger (vendored, no CDN dependency)
 assets/img/brand/       Silver Touch Green RE logo kit: symbol, horizontal and stacked, each in full colour, black and white (SVG)
-assets/img/photos/      Real photographs (WebP at 640/1024/1600px plus a JPEG fallback), credited in PHOTOS in tools/build_site.py
 assets/img/             Favicon, Apple touch icon, share image and raster logo
 assets/fonts/           Plus Jakarta Sans variable font (self-hosted, SIL Open Font License)
 ```
@@ -50,30 +49,7 @@ Follows the Silver Touch brand guidelines (v1.0, November 2026). Silver Touch Gr
 - **Which version where:** full colour on white or cream (nav, cards, diagrams); all white on the dark green bands, footer and page transition, as the guidelines direct for dark grounds. The horizontal lockup in the nav is 167px wide (guideline minimum on screen: 120px).
 - **Colours:** brand green `#298D22` (marks, illustration fills, large highlighted words) and light gold `#FFD64D` (badges, chips, highlighter strokes, highlights on dark), black type on cream `#F5F1E8` and white. Primary buttons fade from `#FFE07A` into gold `#FFC400`, the midpoint of the group gradient. The logo keeps its solid `#FFB100` bolt. Buttons and small green text use `#1C6A17`, the same green deepened to pass WCAG AA. Dark bands use the guidelines' Green RE gradient (`#072410` to `#11501A`). As a sub-brand, Green RE never uses the green-to-orange group gradient.
 - **Type:** Plus Jakarta Sans throughout, self-hosted as one variable file (`assets/fonts/`). Headings Bold, body Regular, Medium for emphasis; labels are uppercase with wide tracking, as in the guidelines.
-- **Tagline:** "Power in every hand." It pairs with the mark (an open hand holding the bolt; the guidelines' "One hand. What it holds changes."). In Gujarati: દરેક હાથમાં ઊર્જા (Darek haath ma urja). It appears in the hero pill above the headline, the "Our promise" band on the home page, the About photo strip, the footer (with the Gujarati line), the home meta description, the Organization JSON-LD `slogan` and the share image. Gujarati text uses the visitor's system Gujarati font (Noto Sans Gujarati, Gujarati Sangam MN or Shruti).
-- **Details:** amber highlighter strokes under key words, the open hand as a faint cropped watermark (as on the guidelines' dark slides) and a green/amber strip on the enquiry card.
-
-## Photography
-
-Real photographs sit alongside the drawn illustrations: the home page "Our promise" band, the hero of each solution page and a three-photo strip on About. Wherever people appear, they are photographed in India.
-
-- **Files:** `assets/img/photos/<name>-640|1024|1600.webp` plus a 1200px `<name>.jpg` fallback. Pages place them with a `<photo name="..." sizes="..." [pos="x% y%"] [class="..."] [caption="no"] [eager="yes"] />` tag, which `tools/build_site.py` expands into a captioned `<figure><picture>` with width and height set.
-- **Credits:** each photo's alt text, place, photographer and source are in `PHOTOS` in `tools/build_site.py`, and every caption credits the photographer. These are stock photos, not our projects or staff, so captions name the place and photographer and never claim the work as ours.
-- **Licences:** all but one are from Unsplash under the Unsplash License (free for commercial use, no attribution required). The floating solar photo is from Wikimedia Commons under CC BY-SA 4.0 and must keep its credit and licence link (it is resized and cropped).
-- **Edits:** third-party logos were removed. A company logo on a factory uniform and a lanyard (`factory-floor`) and a transformer nameplate (`transformer-crew`) are blurred. Shots with prominent third-party branding were not used.
-
-| Photo | Place | Photographer | Source |
-|---|---|---|---|
-| farmers-solar, farmer-solar-rig | Bhalsona, Uttar Pradesh | Ashwini Chaudhary | [6yzFubfYMeo](https://unsplash.com/photos/6yzFubfYMeo), [zwqh-lX2_7I](https://unsplash.com/photos/zwqh-lX2_7I) |
-| family-home | Kolkata, West Bengal | Rohit Dey | [F4AsoI38xTk](https://unsplash.com/photos/F4AsoI38xTk) |
-| factory-floor | (not given) | EqualStock | [kiKdZvmaLSk](https://unsplash.com/photos/kiKdZvmaLSk) |
-| transformer-crew, transformer-team | Bhubaneswar, Odisha | Shubham Nayak | [6QzjlyY9XOM](https://unsplash.com/photos/6QzjlyY9XOM), [MOVrcwDjnd0](https://unsplash.com/photos/MOVrcwDjnd0) |
-| lineman-tower | Cuttack, Odisha | Shubham Nayak | [VZXWRgKvwX8](https://unsplash.com/photos/VZXWRgKvwX8) |
-| wind-fields | Nagercoil, Tamil Nadu | Milin John | [WhCb7ONt6Dg](https://unsplash.com/photos/WhCb7ONt6Dg) |
-| ground-solar | Ralegan-Siddhi, Maharashtra | shivaprakash yaragal | [sWvDK3EO3eo](https://unsplash.com/photos/sWvDK3EO3eo) |
-| floating-solar | Universiti Putra Malaysia | Wee Hong | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Floating_solar_%26_walkway,_UPM.jpg), CC BY-SA 4.0 |
-
-To swap a photo for one of our own sites, export it at those widths (or 1600px wide and smaller), keep the same name, and update its entry in `PHOTOS`. Our own project photos should replace the stock ones as soon as they exist.
+- **Details:** amber highlighter strokes under key words, the open hand as a faint cropped watermark (as on the guidelines' dark slides), a green/amber strip on the enquiry card, and the "Ideas · People · Solutions" tagline in the footer.
 
 ## Company details
 
@@ -89,12 +65,11 @@ The public company details (legal name, email, phone, registered office, CIN, GS
 
 | # | Section | Visual |
 |---|---------|--------|
-| – | Hero | The tagline "Power in every hand." in a pill with the mark, then a centred headline over an animated sky with drifting clouds. Below it, a landscape rises into place on load: the sun comes up, panels lay down and turbines spin. Every asset is one of the five solutions (factory rooftop solar, battery storage, solar farm with wind turbines, government building, reservoir with floating panels), and its label pin opens that solution further down the page. Layers move at different speeds on scroll. |
-| – | Our promise | "Power in every hand." with the Gujarati line, a large photo of farmers moving a solar rig, and two photo cards for the two audiences: at home (your own power) and at work (control over energy costs). |
+| – | Hero | Centred headline over an animated sky with drifting clouds. Below it, a landscape rises into place on load: the sun comes up, panels lay down and turbines spin. Every asset is one of the five solutions (factory rooftop solar, battery storage, solar farm with wind turbines, government building, reservoir with floating panels), and its label pin opens that solution further down the page. Layers move at different speeds on scroll. |
 | 01 | Core strengths | Factory with a rooftop array and load meter; civic building with a ground-mount array; delivery stages lighting up in sequence; a technology selector cycling through solar, wind and battery. |
 | 02 | About | Scroll-revealed statement, plus a site plan where the underutilised rooftop and the available land fill with modules as you scroll. |
 | 03 | Solutions | Five-panel accordion that opens on hover (desktop) or tap, and auto-advances until someone interacts: C&I solar (sun arc against a grid/solar supply mix), public sector (compliance stamps), BESS (day charging, night-shift discharging), hybrid (solar, wind and combined curves) and floating solar (bobbing arrays on water). |
-| 04 | Focus areas | Four "active now" cards with motion graphics (C&I solar, government projects, hybrid solar + wind, floating solar), then battery storage (assembly in Dholera from 2027). |
+| 04 | Focus areas | Four "active now" cards (C&I solar, government projects, hybrid solar + wind, floating solar), then battery storage (assembly in Dholera from 2027). |
 | 05 | Why us | Pinned scroll scene in which a tangle of six contractors resolves into one accountable hub, followed by six animated value cards. |
 | 06 | Process | Five stages joined by a progress line that draws as you scroll. |
 | 07 | Global vision | Dotted world map (Natural Earth land mask) with routes from India to the UK and Asia-Pacific. |
@@ -102,16 +77,14 @@ The public company details (legal name, email, phone, registered office, CIN, GS
 
 ## Inner pages
 
-Each solution page opens with a photograph beside the headline (see Photography); the drawings carry on in the scroll stories and charts below it.
-
 | Page | Highlights |
 |------|------------|
-| About | Orbit of the five in-house stages around the mark; a "Power in every hand" strip of three photos; a contractor tangle vs. one accountable pipeline; mission and vision reveals; a five-step expansion roadmap that fills as you scroll. |
-| C&I solar EPC | Hero photo of a factory floor; a chart of a production-shift load against rooftop solar; the five-step pathway from consumption audit to grid connection. Copy is drawn from the homepage and About documents. |
-| Public infrastructure | Hero photo of an engineer climbing a lattice tower; a 24-hour chart of a treatment plant's load against solar; a five-step delivery story. |
-| Battery storage | Hero photo of a crew working on a transformer; animated outage, voltage-sag and tariff-peak threat cards; a chart with three tabs (peak shaving, backup during an outage, solar self-consumption); a five-step engineering story. |
-| Hybrid solar + wind | Hero photo of wind turbines beyond paddy fields; a chart that morphs between calm, windy and mixed days; a four-step planning story. |
-| Floating solar | Hero photo of a floating array; heat, cooling and evaporation cards; a five-step process story built on the cross-section. |
+| About | Orbit of the five in-house stages around the mark; a contractor tangle vs. one accountable pipeline; mission and vision reveals; a five-step expansion roadmap that fills as you scroll. |
+| C&I solar EPC | Plant with a sawtooth rooftop array, open-ground array and a live grid/solar supply mix; a chart of a production-shift load against rooftop solar; the five-step pathway from consumption audit to grid connection. Copy is drawn from the homepage and About documents. |
+| Public infrastructure | Civic campus with a ticking compliance checklist and rotating clarifiers; a 24-hour chart of a treatment plant's load against solar; a five-step delivery story. |
+| Battery storage | Day/night BESS cycle; animated outage, voltage-sag and tariff-peak threat cards; a chart with three tabs (peak shaving, backup during an outage, solar self-consumption); a five-step engineering story. |
+| Hybrid solar + wind | Sun arc, gusts and turbines feeding an output meter; a chart that morphs between calm, windy and mixed days; a four-step planning story. |
+| Floating solar | Reservoir cross-section with floats, moorings and an underwater cable; heat, cooling and evaporation cards; a five-step process story built on the cross-section. |
 
 ## Watt's Up (news & PR)
 

@@ -53,80 +53,6 @@ def org_values():
     }
 
 
-# ---------------------------------------------------------------- Photos
-# Real photographs. All but one are from Unsplash (free under the Unsplash License:
-# no fee, commercial use allowed); each is credited in its caption anyway. The
-# floating solar photo is from Wikimedia Commons under CC BY-SA 4.0, which requires
-# the credit and licence link its caption carries. Files live in
-# assets/img/photos/ as <name>-640/1024/1600.webp plus a 1200px <name>.jpg fallback.
-# Where a third-party logo was visible on a uniform or nameplate it was blurred,
-# and one shot was cropped to drop a branded vest; see README.
-PHOTOS = {
-    "farmers-solar": ("Two farmers pushing a solar panel rig across a ploughed field",
-                      "Bhalsona, Uttar Pradesh", "Ashwini Chaudhary", "6yzFubfYMeo"),
-    "farmer-solar-rig": ("A farmer adjusting a solar-powered irrigation rig at the edge of a field",
-                         "Bhalsona, Uttar Pradesh", "Ashwini Chaudhary", "zwqh-lX2_7I"),
-    "family-home": ("A family of five standing together outside their home",
-                    "Kolkata, West Bengal", "Rohit Dey", "F4AsoI38xTk"),
-    "factory-floor": ("A machine operator at work on a factory floor",
-                      "", "EqualStock", "kiKdZvmaLSk"),
-    "transformer-crew": ("Engineers in hard hats working on a distribution transformer",
-                         "Bhubaneswar, Odisha", "Shubham Nayak", "6QzjlyY9XOM"),
-    "transformer-team": ("Engineers talking beside a transformer on site",
-                         "Bhubaneswar, Odisha", "Shubham Nayak", "MOVrcwDjnd0"),
-    "lineman-tower": ("An engineer in a hard hat climbing a steel lattice tower",
-                      "Cuttack, Odisha", "Shubham Nayak", "VZXWRgKvwX8"),
-    "wind-fields": ("Wind turbines beyond green paddy fields at the foot of the hills",
-                    "Nagercoil, Tamil Nadu", "Milin John", "WhCb7ONt6Dg"),
-    "ground-solar": ("A ground-mounted solar array behind a fence",
-                     "Ralegan-Siddhi, Maharashtra", "shivaprakash yaragal", "sWvDK3EO3eo"),
-    "floating-solar": ("A floating solar array on a lake, its panels on rows of blue floats beside a walkway",
-                       "Universiti Putra Malaysia", "Wee Hong", "https://commons.wikimedia.org/wiki/File:Floating_solar_%26_walkway,_UPM.jpg",
-                       "Wikimedia Commons", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"),
-}
-PHOTO_DIR = ROOT / "assets" / "img" / "photos"
-
-
-def photo_html(attrs):
-    """<photo name="x" sizes="..." [class="..."] [caption="no"] [eager="yes"] /> -> <figure><picture>...</picture><figcaption>"""
-    from PIL import Image  # only needed at build time
-    name = attrs["name"]
-    alt, place, by, uid, *lic = PHOTOS[name]
-    widths = [w for w in (640, 1024, 1600) if (PHOTO_DIR / f"{name}-{w}.webp").exists()]
-    with Image.open(PHOTO_DIR / f"{name}.jpg") as im:
-        w, h = im.size
-    srcset = ", ".join(f"assets/img/photos/{name}-{x}.webp {x}w" for x in widths)
-    sizes = attrs.get("sizes", "100vw")
-    eager = attrs.get("eager") == "yes"
-    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    cls = ("photo " + attrs.get("class", "")).strip()
-    pos = f' style="--pos:{attrs["pos"]}"' if attrs.get("pos") else ""
-    cap = ""
-    if attrs.get("caption") != "no":
-        where = f"{esc(place)} &middot; " if place else ""
-        if lic:  # Wikimedia Commons: credit, source and licence link
-            source, licence, licence_url = lic
-            cap = (f'<figcaption class="photo-cap">{where}Photo: '
-                   f'<a href="{esc(uid)}" target="_blank" rel="noopener">{esc(by)} / {esc(source)}</a>, '
-                   f'<a href="{licence_url}" target="_blank" rel="noopener license">{licence}</a></figcaption>')
-        else:
-            cap = (f'<figcaption class="photo-cap">{where}Photo: '
-                   f'<a href="https://unsplash.com/photos/{uid}" target="_blank" rel="noopener">{esc(by)} / Unsplash</a></figcaption>')
-    return (f'<figure class="{cls}"{pos}><picture>'
-            f'<source type="image/webp" srcset="{srcset}" sizes="{sizes}" />'
-            f'<img src="assets/img/photos/{name}.jpg" alt="{esc(alt)}" width="{w}" height="{h}" {load} decoding="async" />'
-            f"</picture>{cap}</figure>")
-
-
-def expand_photos(text):
-    def sub(m):
-        attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', m.group(1)))
-        if attrs.get("name") not in PHOTOS:
-            raise KeyError(f"Unknown photo: {attrs.get('name')}")
-        return photo_html(attrs)
-    return re.sub(r"<photo\s([^>]*?)\s*/>", sub, text)
-
-
 # Which nav item each page highlights
 ACTIVE_KEYS = ["home", "about", "solutions", "ci", "public", "bess", "hybrid", "fpv", "news"]
 SOLUTION_PAGES = {"ci", "public", "bess", "hybrid", "fpv"}
@@ -255,7 +181,7 @@ def jsonld(meta, news):
         "logo": SITE + "/assets/img/logo-512.png",
         "description": "Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
         "areaServed": "IN",
-        "slogan": "Power in every hand.",
+        "slogan": "Ideas. People. Solutions.",
     }
     if file == "index.html":
         graph += [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Silver Touch Green RE", "publisher": {"@id": SITE + "/#org"}}]
@@ -379,7 +305,7 @@ def build():
         if not m:
             raise ValueError(f"{page_path.name}: missing <!--page {{...}} --> front matter")
         meta = json.loads(m.group(1))
-        body = expand_photos(text[m.end():])
+        body = text[m.end():]
         is_home = meta["file"] == "index.html"
         active = meta.get("active", "")
 

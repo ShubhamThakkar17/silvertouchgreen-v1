@@ -160,8 +160,45 @@
           </div>
         </div>
 
-        <div class="hero-photo" data-reveal style="--i:2">
-          <figure class="photo" style="--pos:35% 70%"><picture><source type="image/webp" srcset="assets/img/photos/floating-solar-640.webp 640w, assets/img/photos/floating-solar-1024.webp 1024w, assets/img/photos/floating-solar-1600.webp 1600w" sizes="(max-width: 1020px) 100vw, 50vw" /><img src="assets/img/photos/floating-solar.jpg" alt="A floating solar array on a lake, its panels on rows of blue floats beside a walkway" width="1200" height="900" fetchpriority="high" decoding="async" /></picture><figcaption class="photo-cap">Universiti Putra Malaysia &middot; Photo: <a href="https://commons.wikimedia.org/wiki/File:Floating_solar_%26_walkway,_UPM.jpg" target="_blank" rel="noopener">Wee Hong / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></figcaption></figure>
+        <div class="hero-card" data-reveal style="--i:2">
+          <div class="hero-card-head mono"><span>Reservoir &middot; cross-section</span><span class="live"><span class="pulse"></span>Generating</span></div>
+          <svg class="ill" viewBox="0 0 560 380" aria-hidden="true">
+            <defs>
+              <linearGradient id="fp-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ea" stop-opacity=".85" /><stop offset="1" stop-color="#3a9ccf" stop-opacity=".55" /></linearGradient>
+            </defs>
+            <circle cx="470" cy="62" r="20" class="yf" />
+            <g class="spin" style="animation-duration:24s"><circle cx="470" cy="62" r="30" fill="none" stroke="var(--sun)" stroke-dasharray="2 4" /></g>
+            <!-- land, then the water basin on top -->
+            <path d="M0 196 H96 C 116 196, 126 210, 140 230 L 180 300 C 230 352, 330 360, 420 340 C 470 328, 490 300, 520 250 C 530 230, 540 200, 560 196 V380 H0 Z" fill="#e5dcc6" />
+            <path d="M106 206 C 118 206, 128 212, 140 230 L 180 300 C 230 352, 330 360, 420 340 C 470 328, 490 300, 520 250 C 530 232, 538 214, 546 206 Z" fill="url(#fp-water)" />
+            <path class="l" d="M0 196 H96 C 116 196, 126 210, 140 230 L 180 300 C 230 352, 330 360, 420 340 C 470 328, 490 300, 520 250 C 530 230, 540 200, 560 196" />
+            <clipPath id="fp-clip"><path d="M106 206 C 118 206, 128 212, 140 230 L 180 300 C 230 352, 330 360, 420 340 C 470 328, 490 300, 520 250 C 530 232, 538 214, 546 206 Z" /></clipPath>
+            <g clip-path="url(#fp-clip)">
+            <path class="l w" d="M106 207 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" style="opacity:.6"><animateTransform attributeName="transform" type="translate" values="0 0;-40 0" dur="5s" repeatCount="indefinite" /></path>
+            </g>
+            <!-- shore inverter -->
+            <rect class="f" x="26" y="160" width="40" height="36" rx="3" /><path class="l g" d="M34 178 q4 -6 8 0 t8 0 t8 0" />
+            <text x="46" y="152" text-anchor="middle" class="mut t8">Inverter</text>
+            <!-- moorings + cable -->
+            <path class="m" d="M182 206 L 210 322 M 500 206 L 470 322" />
+            <path class="l" d="M202 322 h16 M462 322 h16" style="stroke-width:3" />
+            <path class="l g flow" d="M300 214 C 300 300, 260 330, 200 320 C 150 310, 120 240, 66 192" style="stroke-width:2" />
+            <!-- floating platform -->
+            <g class="bob">
+              <rect class="f" x="170" y="198" width="340" height="10" rx="5" />
+              <g>
+                <rect class="pv glint" width="44" height="11" transform="translate(180 196) rotate(-14)" /><rect class="pv glint" width="44" height="11" transform="translate(234 196) rotate(-14)" style="--d:.15s" />
+                <rect class="pv glint" width="44" height="11" transform="translate(288 196) rotate(-14)" style="--d:.3s" /><rect class="pv glint" width="44" height="11" transform="translate(342 196) rotate(-14)" style="--d:.45s" />
+                <rect class="pv glint" width="44" height="11" transform="translate(396 196) rotate(-14)" style="--d:.6s" /><rect class="pv glint" width="44" height="11" transform="translate(450 196) rotate(-14)" style="--d:.75s" />
+              </g>
+            </g>
+            <g class="y" style="stroke-width:1.6"><path class="l y blink" d="M456 226 h20" /><path class="l y blink" d="M450 240 h30" style="--d:.6s" /><path class="l y blink" d="M460 254 h14" style="--d:1.1s" /></g>
+            <!-- bubbles -->
+            <g fill="#fff" opacity=".7"><circle cx="330" cy="300" r="2"><animate attributeName="cy" values="320;220" dur="5s" repeatCount="indefinite" /><animate attributeName="opacity" values=".8;0" dur="5s" repeatCount="indefinite" /></circle><circle cx="390" cy="300" r="1.6"><animate attributeName="cy" values="330;230" dur="6.5s" begin="-2s" repeatCount="indefinite" /><animate attributeName="opacity" values=".8;0" dur="6.5s" begin="-2s" repeatCount="indefinite" /></circle></g>
+            <text x="340" y="268" text-anchor="middle" class="t8" style="fill:#174a63">Reservoir</text>
+            <text x="216" y="340" class="mut t7">Mooring &amp; anchors</text>
+            <text x="120" y="290" class="t7" style="fill:var(--green)">Underwater cable</text>
+          </svg>
         </div>
       </div>
     </section>
@@ -503,8 +540,7 @@
           <a href="./" class="brand brand--stack" aria-label="Silver Touch Green RE, home">
             <svg class="brand-stack" viewBox="0 0 516 511" aria-hidden="true"><use href="#logo-stack" /></svg>
           </a>
-          <p class="footer-tagline">Power in <em>every hand.</em> <span lang="gu">દરેક હાથમાં ઊર્જા</span></p>
-          <p style="margin-top:12px;max-width:34ch;font-size:14.5px">Renewable energy solutions for industrial, commercial and government facilities.</p>
+          <p style="margin-top:18px;max-width:34ch;font-size:14.5px">Renewable energy solutions for industrial, commercial and government facilities.</p>
         </div>
         <div class="footer-links">
           <div>
@@ -543,7 +579,7 @@
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Silver Touch Green RE Private Limited. All rights reserved.</span>
         <span class="footer-ids mono">CIN U26109GJ2026PTC185331 <i></i> GSTIN 24ABVCS4373D1Z1</span>
-        <span class="mono tagline">Power in every hand</span>
+        <span class="mono tagline">Ideas <i></i> People <i></i> Solutions</span>
       </div>
     </div>
   </footer>

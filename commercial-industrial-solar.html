@@ -160,8 +160,47 @@
           </div>
         </div>
 
-        <div class="hero-photo" data-reveal style="--i:2">
-          <figure class="photo" style="--pos:45% 35%"><picture><source type="image/webp" srcset="assets/img/photos/factory-floor-640.webp 640w, assets/img/photos/factory-floor-1024.webp 1024w, assets/img/photos/factory-floor-1600.webp 1600w" sizes="(max-width: 1020px) 100vw, 50vw" /><img src="assets/img/photos/factory-floor.jpg" alt="A machine operator at work on a factory floor" width="1200" height="800" fetchpriority="high" decoding="async" /></picture><figcaption class="photo-cap">Photo: <a href="https://unsplash.com/photos/kiKdZvmaLSk" target="_blank" rel="noopener">EqualStock / Unsplash</a></figcaption></figure>
+        <div class="hero-card" data-reveal style="--i:2">
+          <div class="hero-card-head mono"><span>Plant &middot; rooftop + open ground</span><span class="live"><span class="pulse"></span>Generating</span></div>
+          <svg class="ill" viewBox="0 0 560 380" aria-hidden="true">
+            <!-- sun on its arc -->
+            <path class="m d" d="M210 250 Q 380 -30 550 250" />
+            <circle r="15" class="yf"><animateMotion dur="14s" repeatCount="indefinite" path="M210 250 Q 380 -30 550 250" keyPoints="0.25;0.75;0.25" keyTimes="0;0.5;1" calcMode="linear" /></circle>
+            <!-- supply mix meter -->
+            <g transform="translate(20 20)">
+              <rect class="f" width="150" height="122" rx="8" />
+              <text x="14" y="22" class="t8">Supply mix</text>
+              <path class="m" d="M14 98 H136" />
+              <rect x="34" width="30" class="s" rx="2"><animate attributeName="height" values="62;24;62" dur="14s" repeatCount="indefinite" /><animate attributeName="y" values="36;74;36" dur="14s" repeatCount="indefinite" /></rect>
+              <rect x="86" width="30" class="gf" rx="2"><animate attributeName="height" values="12;56;12" dur="14s" repeatCount="indefinite" /><animate attributeName="y" values="86;42;86" dur="14s" repeatCount="indefinite" /></rect>
+              <text x="49" y="112" text-anchor="middle" class="mut t7">Grid</text><text x="101" y="112" text-anchor="middle" class="mut t7">Solar</text>
+            </g>
+            <path class="l" d="M10 300 H550" />
+            <!-- factory hall with sawtooth roof -->
+            <path class="f" d="M196 300 V216 L196 176 L266 216 L266 176 L336 216 L336 176 L406 216 V300 Z" />
+            <g>
+              <rect class="pv glint" width="80" height="9" transform="translate(196 176) rotate(29.7)" />
+              <rect class="pv glint" width="80" height="9" transform="translate(266 176) rotate(29.7)" style="--d:.25s" />
+              <rect class="pv glint" width="80" height="9" transform="translate(336 176) rotate(29.7)" style="--d:.5s" />
+            </g>
+            <g class="s"><rect x="214" y="236" width="26" height="14" /><rect x="254" y="236" width="26" height="14" /><rect x="322" y="236" width="26" height="14" /><rect x="362" y="236" width="26" height="14" /></g>
+            <rect class="f" x="286" y="258" width="30" height="42" />
+            <!-- chimney-free office annex with flat-roof panels -->
+            <rect class="f" x="406" y="244" width="74" height="56" />
+            <rect class="pv glint" width="28" height="7" transform="translate(412 236) rotate(-10)" style="--d:.7s" /><rect class="pv glint" width="28" height="7" transform="translate(444 236) rotate(-10)" style="--d:.85s" />
+            <!-- utility pole -->
+            <path class="l" d="M524 300 V200 M510 212 H538 M514 226 H534" />
+            <path class="m" d="M510 212 Q 470 226 406 252" style="stroke:var(--ink-2)" />
+            <!-- ground-mount array on open land -->
+            <g>
+              <path class="l" d="M40 352 V338 M70 352 V330 M110 352 V338 M140 352 V330 M180 352 V338 M210 352 V330" />
+              <rect class="pv glint" width="44" height="12" transform="translate(32 336) rotate(-20)" style="--d:.3s" /><rect class="pv glint" width="44" height="12" transform="translate(102 336) rotate(-20)" style="--d:.45s" /><rect class="pv glint" width="44" height="12" transform="translate(172 336) rotate(-20)" style="--d:.6s" />
+            </g>
+            <path class="l g flow" d="M40 364 H250 V300" style="stroke-width:2" />
+            <text x="40" y="378" class="mut t7">Open ground</text>
+            <text x="300" y="166" text-anchor="middle" class="mut t7">Rooftop array</text>
+            <text x="524" y="318" text-anchor="middle" class="mut t7">Utility</text>
+          </svg>
         </div>
       </div>
     </section>
@@ -494,8 +533,7 @@
           <a href="./" class="brand brand--stack" aria-label="Silver Touch Green RE, home">
             <svg class="brand-stack" viewBox="0 0 516 511" aria-hidden="true"><use href="#logo-stack" /></svg>
           </a>
-          <p class="footer-tagline">Power in <em>every hand.</em> <span lang="gu">દરેક હાથમાં ઊર્જા</span></p>
-          <p style="margin-top:12px;max-width:34ch;font-size:14.5px">Renewable energy solutions for industrial, commercial and government facilities.</p>
+          <p style="margin-top:18px;max-width:34ch;font-size:14.5px">Renewable energy solutions for industrial, commercial and government facilities.</p>
         </div>
         <div class="footer-links">
           <div>
@@ -534,7 +572,7 @@
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Silver Touch Green RE Private Limited. All rights reserved.</span>
         <span class="footer-ids mono">CIN U26109GJ2026PTC185331 <i></i> GSTIN 24ABVCS4373D1Z1</span>
-        <span class="mono tagline">Power in every hand</span>
+        <span class="mono tagline">Ideas <i></i> People <i></i> Solutions</span>
       </div>
     </div>
   </footer>
