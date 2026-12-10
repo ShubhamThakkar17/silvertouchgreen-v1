@@ -77,7 +77,7 @@ To swap a photo for one of our own sites, export it at those widths (or 1600px w
 
 ## Company details
 
-The public company details (legal name, email, registered office, CIN, GSTIN) live in one place, `ORG` in `tools/build_site.py`. The build puts them in the footer, the contact section, the privacy notice and the Organization JSON-LD (`legalName`, `address`, `contactPoint`). No phone number is published on purpose.
+The public company details (legal name, email, phone, registered office, CIN, GSTIN) live in one place, `ORG` in `tools/build_site.py`. The build puts them in the footer, the contact section, the privacy notice and the Organization JSON-LD (`legalName`, `address`, `contactPoint` with email and telephone). The phone number is a tap-to-call `tel:` link.
 
 ## Privacy notice, 404 and redirects
 
@@ -98,7 +98,7 @@ The public company details (legal name, email, registered office, CIN, GSTIN) li
 | 05 | Why us | Pinned scroll scene in which a tangle of six contractors resolves into one accountable hub, followed by six animated value cards. |
 | 06 | Process | Five stages joined by a progress line that draws as you scroll. |
 | 07 | Global vision | Dotted world map (Natural Earth land mask) with routes from India to the UK and Asia-Pacific. |
-| 08 | Contact | Enquiry form with name, company, email, phone, location, energy requirement and facility type, plus the company email and registered office. |
+| 08 | Contact | Enquiry form with name, company, email, phone, location, energy requirement and facility type, plus the company email, phone number and registered office. |
 
 ## Inner pages
 
@@ -144,5 +144,4 @@ Animations pause while off-screen and respect `prefers-reduced-motion`.
 ## Before launch
 
 - **Form endpoint:** enquiries go to a Google Sheet, and each one emails shubham.thakkar@silvertouchgreen.com, through a small Google Apps Script. Follow [integrations/google-sheets/README.md](integrations/google-sheets/README.md) (about 5 minutes), then paste the web app URL into `data-endpoint` on `<form id="enquiry-form">`. Until then the form validates and shows its thank-you message but sends nothing. Any endpoint that accepts a URL-encoded POST (Formspree, for example) also works.
-- **Contact details:** add verified email, phone and address details to the contact section and footer.
 - **Copy review:** the inner-page copy comes straight from the copywriter's documents and still needs sign-off. See the content flags in the review notes (claims such as "10 to 15%" and "guaranteed / risk-free" wording).

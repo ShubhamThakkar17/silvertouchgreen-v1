@@ -1608,7 +1608,7 @@ ul {
 .contact-direct {
   margin-top: 28px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
   gap: 18px 28px;
   max-width: 560px;
   padding: 18px 20px;
@@ -3552,4 +3552,8 @@ h4 {
   bottom: 8px;
   max-width: calc(100% - 16px);
   font-size: 10.5px;
+}
+/* Let the contact column shrink to the phone's width instead of its widest line */
+.contact-copy {
+  min-width: 0;
 }

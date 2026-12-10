@@ -27,9 +27,9 @@ SITE = "https://www.silvertouchgreen.com"
 ORG_NAME = "Silver Touch Green RE Private Limited"
 
 # Public company details (footer, contact section, privacy notice, JSON-LD).
-# No phone number is published on purpose.
 ORG = {
     "email": "info@silvertouchgreen.com",
+    "phone": "+91 635 775 3301",
     "street": "100 Feet Ring, Prahlad Nagar Road, Jodhpur Char Rasta",
     "locality": "Ahmedabad",
     "region": "Gujarat",
@@ -44,6 +44,8 @@ def org_values():
     return {
         "org_legal": esc(ORG_NAME),
         "org_email": esc(ORG["email"]),
+        "org_phone": esc(ORG["phone"]),
+        "org_tel": "tel:" + re.sub(r"[^+\d]", "", ORG["phone"]),
         "org_address_html": f'{esc(ORG["street"])},<br />{esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_address_text": f'{esc(ORG["street"])}, {esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_cin": esc(ORG["cin"]),
@@ -246,6 +248,7 @@ def jsonld(meta, news):
             "@type": "ContactPoint",
             "contactType": "sales",
             "email": ORG["email"],
+            "telephone": ORG["phone"],
             "areaServed": "IN",
         },
         "url": SITE + "/",
