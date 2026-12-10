@@ -3557,3 +3557,53 @@ h4 {
 .contact-copy {
   min-width: 0;
 }
+
+/* Social profile icons: footer (white on green) and contact card (ink on white) */
+.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--white);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.footer-contact .social a {
+  text-decoration: none;
+}
+.social a:hover,
+.social a:focus-visible {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+.social svg {
+  width: 17px;
+  height: 17px;
+}
+.social--light {
+  margin-top: 2px;
+}
+.social--light a {
+  width: 36px;
+  height: 36px;
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.social--light a:hover,
+.social--light a:focus-visible {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.footer-contact .social li + li {
+  margin-top: 0;
+}
