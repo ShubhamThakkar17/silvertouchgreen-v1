@@ -53,7 +53,7 @@ Follows the Silver Touch brand guidelines (v1.0, November 2026). Silver Touch Gr
 
 ## Company details
 
-The public company details (legal name, email, phone, registered office, CIN, GSTIN) live in one place, `ORG` in `tools/build_site.py`. The build puts them in the footer, the contact section, the privacy notice and the Organization JSON-LD (`legalName`, `address`, `contactPoint` with email and telephone). The phone number is a tap-to-call `tel:` link.
+The public company details (legal name, email, phone, registered office, CIN, GSTIN) live in one place, `ORG` in `tools/build_site.py`. The build puts them in the footer, the contact section, the privacy notice and the Organization JSON-LD (`legalName`, `address`, `contactPoint` with email and telephone). The phone number is a tap-to-call `tel:` link. The social profiles (X @silvertouchre, Facebook and Instagram) live in `SOCIAL` in the same file: they appear as icons in the footer and the contact section, as `sameAs` in the Organization JSON-LD and as `twitter:site`.
 
 ## Privacy notice, 404 and redirects
 

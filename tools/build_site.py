@@ -39,6 +39,25 @@ ORG = {
     "gstin": "24ABVCS4373D1Z1",
 }
 
+# Social profiles: footer and contact section icons, Organization JSON-LD sameAs,
+# and twitter:site. Icons are drawn on a 24x24 grid in currentColor.
+SOCIAL = [
+    ("X", "@silvertouchre", "https://x.com/silvertouchre",
+     '<path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z" />'),
+    ("Facebook", "silvertouchgreen", "https://www.facebook.com/silvertouchgreen",
+     '<path fill="currentColor" d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.76 0 2.07.15 2.61.3v3.32c-.28-.03-.78-.05-1.39-.05-1.97 0-2.73.75-2.73 2.69v1.3h3.92l-.67 3.67h-3.25v8.25C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65Z" />'),
+    ("Instagram", "silvertouchgreen", "https://www.instagram.com/silvertouchgreen/",
+     '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.3" /></g><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" />'),
+]
+
+
+def social_html():
+    return "".join(
+        f'<li><a href="{url}" target="_blank" rel="noopener me" aria-label="{esc(name)}: {esc(handle)}" title="{esc(name)}">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></a></li>'
+        for name, handle, url, icon in SOCIAL
+    )
+
 
 def org_values():
     return {
@@ -49,6 +68,8 @@ def org_values():
         "org_address_html": f'{esc(ORG["street"])},<br />{esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_address_text": f'{esc(ORG["street"])}, {esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_cin": esc(ORG["cin"]),
+        "social_links": social_html(),
+        "twitter_site": esc(SOCIAL[0][1]),
         "org_gstin": esc(ORG["gstin"]),
     }
 
@@ -182,6 +203,7 @@ def jsonld(meta, news):
         "description": "Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
         "areaServed": "IN",
         "slogan": "Ideas. People. Solutions.",
+        "sameAs": [url for _, _, url, _ in SOCIAL],
     }
     if file == "index.html":
         graph += [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Silver Touch Green RE", "publisher": {"@id": SITE + "/#org"}}]
