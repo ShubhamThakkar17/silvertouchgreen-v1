@@ -55,23 +55,21 @@ Follows the Silver Touch brand guidelines (v1.0, November 2026). Silver Touch Gr
 
 ## Photography
 
-Real photographs sit alongside the drawn illustrations: the home page "Our promise" band and focus-area cards, the hero of each solution page and a three-photo strip on About. Wherever people appear, they are photographed in India.
+Real photographs sit alongside the drawn illustrations: the home page "Our promise" band, the hero of each solution page and a three-photo strip on About. Wherever people appear, they are photographed in India.
 
 - **Files:** `assets/img/photos/<name>-640|1024|1600.webp` plus a 1200px `<name>.jpg` fallback. Pages place them with a `<photo name="..." sizes="..." [pos="x% y%"] [class="..."] [caption="no"] [eager="yes"] />` tag, which `tools/build_site.py` expands into a captioned `<figure><picture>` with width and height set.
 - **Credits:** each photo's alt text, place, photographer and source are in `PHOTOS` in `tools/build_site.py`, and every caption credits the photographer. These are stock photos, not our projects or staff, so captions name the place and photographer and never claim the work as ours.
 - **Licences:** all but one are from Unsplash under the Unsplash License (free for commercial use, no attribution required). The floating solar photo is from Wikimedia Commons under CC BY-SA 4.0 and must keep its credit and licence link (it is resized and cropped).
-- **Edits:** third-party logos were removed. A company logo on a factory uniform and a lanyard (`factory-floor`, `factory-desk`) and a transformer nameplate (`transformer-crew`) are blurred, and `linemen` is cropped to drop a worker in a branded vest. Shots with prominent third-party branding were not used.
+- **Edits:** third-party logos were removed. A company logo on a factory uniform and a lanyard (`factory-floor`) and a transformer nameplate (`transformer-crew`) are blurred. Shots with prominent third-party branding were not used.
 
 | Photo | Place | Photographer | Source |
 |---|---|---|---|
 | farmers-solar, farmer-solar-rig | Bhalsona, Uttar Pradesh | Ashwini Chaudhary | [6yzFubfYMeo](https://unsplash.com/photos/6yzFubfYMeo), [zwqh-lX2_7I](https://unsplash.com/photos/zwqh-lX2_7I) |
 | family-home | Kolkata, West Bengal | Rohit Dey | [F4AsoI38xTk](https://unsplash.com/photos/F4AsoI38xTk) |
-| factory-floor, factory-desk | (not given) | EqualStock | [kiKdZvmaLSk](https://unsplash.com/photos/kiKdZvmaLSk), [igfVN6-BdZE](https://unsplash.com/photos/igfVN6-BdZE) |
+| factory-floor | (not given) | EqualStock | [kiKdZvmaLSk](https://unsplash.com/photos/kiKdZvmaLSk) |
 | transformer-crew, transformer-team | Bhubaneswar, Odisha | Shubham Nayak | [6QzjlyY9XOM](https://unsplash.com/photos/6QzjlyY9XOM), [MOVrcwDjnd0](https://unsplash.com/photos/MOVrcwDjnd0) |
 | lineman-tower | Cuttack, Odisha | Shubham Nayak | [VZXWRgKvwX8](https://unsplash.com/photos/VZXWRgKvwX8) |
-| linemen | Salem, Tamil Nadu | aboodi vesakaran | [kMlpYZh2KsI](https://unsplash.com/photos/kMlpYZh2KsI) |
 | wind-fields | Nagercoil, Tamil Nadu | Milin John | [WhCb7ONt6Dg](https://unsplash.com/photos/WhCb7ONt6Dg) |
-| wind-penukonda | Penukonda, Andhra Pradesh | Priyansh Patidar | [TPWEROGxvGQ](https://unsplash.com/photos/TPWEROGxvGQ) |
 | ground-solar | Ralegan-Siddhi, Maharashtra | shivaprakash yaragal | [sWvDK3EO3eo](https://unsplash.com/photos/sWvDK3EO3eo) |
 | floating-solar | Universiti Putra Malaysia | Wee Hong | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Floating_solar_%26_walkway,_UPM.jpg), CC BY-SA 4.0 |
 
@@ -96,7 +94,7 @@ The public company details (legal name, email, registered office, CIN, GSTIN) li
 | 01 | Core strengths | Factory with a rooftop array and load meter; civic building with a ground-mount array; delivery stages lighting up in sequence; a technology selector cycling through solar, wind and battery. |
 | 02 | About | Scroll-revealed statement, plus a site plan where the underutilised rooftop and the available land fill with modules as you scroll. |
 | 03 | Solutions | Five-panel accordion that opens on hover (desktop) or tap, and auto-advances until someone interacts: C&I solar (sun arc against a grid/solar supply mix), public sector (compliance stamps), BESS (day charging, night-shift discharging), hybrid (solar, wind and combined curves) and floating solar (bobbing arrays on water). |
-| 04 | Focus areas | Four "active now" photo cards (C&I solar, government projects, hybrid solar + wind, floating solar), then battery storage (assembly in Dholera from 2027). |
+| 04 | Focus areas | Four "active now" cards with motion graphics (C&I solar, government projects, hybrid solar + wind, floating solar), then battery storage (assembly in Dholera from 2027). |
 | 05 | Why us | Pinned scroll scene in which a tangle of six contractors resolves into one accountable hub, followed by six animated value cards. |
 | 06 | Process | Five stages joined by a progress line that draws as you scroll. |
 | 07 | Global vision | Dotted world map (Natural Earth land mask) with routes from India to the UK and Asia-Pacific. |

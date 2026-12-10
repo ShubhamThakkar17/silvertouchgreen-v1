@@ -3488,24 +3488,6 @@ h4 {
   color: var(--green);
 }
 
-/* Focus cards: copy on the left, a photo bleeding to the card's right edge */
-.focus-card--photo {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-  padding: 0;
-  gap: 0;
-}
-.focus-card--photo > div {
-  padding: 26px;
-}
-.focus-card--photo .fc-photo {
-  border-radius: 0;
-  min-height: 250px;
-}
-.focus-card--photo .fc-photo picture {
-  position: absolute;
-  inset: 0;
-}
-
 /* Subpage heroes: a photo in place of the drawing */
 .hero-photo .photo {
   aspect-ratio: 5 / 4;
@@ -3543,16 +3525,6 @@ h4 {
   color: var(--night-muted);
 }
 
-@media (max-width: 1180px) {
-  .focus-card--photo {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .focus-card--photo .fc-photo {
-    order: -1;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-  }
-}
 @media (max-width: 860px) {
   .promise-grid,
   .promise-cards {
@@ -3575,7 +3547,6 @@ h4 {
     aspect-ratio: 16 / 10;
   }
 }
-.fc-photo .photo-cap,
 .photo-strip .photo-cap {
   left: 8px;
   bottom: 8px;
