@@ -904,4 +904,46 @@
       }
     });
   })();
+
+  /* ------------------------------------------------------------------
+     Floating WhatsApp button: rides just above the footer as the footer
+     scrolls in, and steps aside once the footer fills the screen (the
+     footer has its own WhatsApp link) or, on phones, while a form field
+     has focus and the keyboard is up
+     ------------------------------------------------------------------ */
+  (function () {
+    var wa = $(".wa-float");
+    if (!wa) return;
+    var footer = $(".footer");
+    var phone = window.matchMedia("(max-width: 700px)");
+    var typing = false;
+    var ticking = false;
+
+    function place() {
+      ticking = false;
+      var vh = window.innerHeight;
+      var lift = 0;
+      var away = typing && phone.matches;
+      if (footer) {
+        var overlap = vh - footer.getBoundingClientRect().top;
+        if (overlap > 0) {
+          lift = overlap;
+          // keep at least the nav's height of room above the button
+          if (vh - overlap < wa.offsetHeight + 140) away = true;
+        }
+      }
+      wa.style.setProperty("--wa-lift", Math.round(lift) + "px");
+      wa.classList.toggle("is-away", away);
+    }
+    function queue() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(place); }
+    }
+    document.addEventListener("focusin", function (e) {
+      if (e.target.matches && e.target.matches("input, textarea, select")) { typing = true; queue(); }
+    });
+    document.addEventListener("focusout", function () { typing = false; queue(); });
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    place();
+  })();
 })();
