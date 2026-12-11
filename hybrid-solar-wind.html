@@ -36,6 +36,11 @@
     // Arriving from another page of this site: start behind the transition curtain.
     try { if (sessionStorage.getItem('stg-pt')) { document.documentElement.classList.add('pt-enter'); sessionStorage.removeItem('stg-pt'); } } catch (e) {}
   </script>
+  <!-- Vercel Web Analytics (plain-HTML setup; the script is served by Vercel once Web Analytics is enabled for the project) -->
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
   <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*#*"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body class="page-hybrid">
