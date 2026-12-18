@@ -20,11 +20,83 @@ import html
 import json
 import pathlib
 import re
+from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 SITE = "https://www.silvertouchgreen.com"
-ORG_NAME = "Silver Touch Green RE Pvt Ltd"
+ORG_NAME = "Silver Touch Green RE Private Limited"
+
+# Public company details (footer, contact section, privacy notice, JSON-LD).
+ORG = {
+    "email": "info@silvertouchgreen.com",
+    "phone": "+91 635 775 3301",
+    "street": "100 Feet Ring, Prahlad Nagar Road, Jodhpur Char Rasta",
+    "locality": "Ahmedabad",
+    "region": "Gujarat",
+    "postcode": "380015",
+    "country": "IN",
+    "cin": "U26109GJ2026PTC185331",
+    "gstin": "24ABVCS4373D1Z1",
+    # WhatsApp click-to-chat uses "phone"; this line is filled in for the visitor
+    "whatsapp_message": "Hello Silver Touch Green RE, I would like to discuss an energy project.",
+}
+
+# Brand tagline: home hero pill, footer (with Gujarati), footer bar, home meta
+# description and the Organization JSON-LD slogan. "lead" + "accent" make the
+# line; the accent words are highlighted. The share image (tools/og/og.html ->
+# assets/img/og-image.jpg) is a picture: change it there and re-render it with
+# node tools/render_og.js.
+TAGLINE = {
+    "lead": "Power in",
+    "accent": "every hand.",
+    "gujarati": "દરેક હાથમાં ઊર્જા",
+}
+TAGLINE_TEXT = f'{TAGLINE["lead"]} {TAGLINE["accent"]}'
+
+# Social profiles: footer and contact section icons, Organization JSON-LD sameAs,
+# and twitter:site. Icons are drawn on a 24x24 grid in currentColor.
+SOCIAL = [
+    ("X", "@silvertouchre", "https://x.com/silvertouchre",
+     '<path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.41l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.59l5.24 6.93Zm-1.29 19.5h2.04L6.49 3.24H4.3Z" />'),
+    ("Facebook", "silvertouchgreen", "https://www.facebook.com/silvertouchgreen",
+     '<path fill="currentColor" d="M9.1 23.69v-7.98H6.63v-3.67H9.1v-1.58c0-4.09 1.85-5.98 5.86-5.98.76 0 2.07.15 2.61.3v3.32c-.28-.03-.78-.05-1.39-.05-1.97 0-2.73.75-2.73 2.69v1.3h3.92l-.67 3.67h-3.25v8.25C19.4 23.24 24 18.18 24 12.04 24 5.42 18.63.04 12 .04S0 5.42 0 12.04c0 5.63 3.87 10.35 9.1 11.65Z" />'),
+    ("Instagram", "silvertouchgreen", "https://www.instagram.com/silvertouchgreen/",
+     '<g fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" /><circle cx="12" cy="12" r="4.3" /></g><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" />'),
+    ("LinkedIn", "Silver Touch Green RE", "https://www.linkedin.com/company/silver-touch-green-re",
+     '<path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.73C24 .77 23.21 0 22.23 0Z" />'),
+]
+
+
+def social_html():
+    return "".join(
+        f'<li><a href="{url}" target="_blank" rel="noopener me" aria-label="{esc(name)}: {esc(handle)}" title="{esc(name)}">'
+        f'<svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg></a></li>'
+        for name, handle, url, icon in SOCIAL
+    )
+
+
+def org_values():
+    return {
+        "org_legal": esc(ORG_NAME),
+        "org_email": esc(ORG["email"]),
+        "org_phone": esc(ORG["phone"]),
+        "org_tel": "tel:" + re.sub(r"[^+\d]", "", ORG["phone"]),
+        # WhatsApp click-to-chat on the same number, with a short opening line filled in
+        "org_whatsapp": "https://wa.me/" + re.sub(r"\D", "", ORG["phone"])
+        + "?text=" + quote(ORG["whatsapp_message"]),
+        "org_address_html": f'{esc(ORG["street"])},<br />{esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
+        "org_address_text": f'{esc(ORG["street"])}, {esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
+        "org_cin": esc(ORG["cin"]),
+        "social_links": social_html(),
+        "twitter_site": esc(next(h for n, h, _, _ in SOCIAL if n == "X")),
+        "tagline": esc(TAGLINE_TEXT),
+        "tagline_html": f'{esc(TAGLINE["lead"])} <em>{esc(TAGLINE["accent"])}</em>',
+        "tagline_gu": esc(TAGLINE["gujarati"]),
+        "tagline_bar": esc(TAGLINE_TEXT.rstrip(".")),
+        "org_gstin": esc(ORG["gstin"]),
+    }
+
 
 # Which nav item each page highlights
 ACTIVE_KEYS = ["home", "about", "solutions", "ci", "public", "bess", "hybrid", "fpv", "news"]
@@ -39,6 +111,7 @@ CRUMBS = {
     "hybrid-solar-wind.html": "Hybrid solar + wind",
     "floating-solar.html": "Floating solar",
     "watts-up.html": "Watt's Up",
+    "privacy.html": "Privacy notice",
 }
 
 # ---------------------------------------------------------------- Watt's Up
@@ -129,13 +202,32 @@ def jsonld(meta, news):
     org = {
         "@type": "Organization",
         "@id": SITE + "/#org",
-        "name": ORG_NAME,
-        "alternateName": "Silver Touch Green RE",
+        "name": "Silver Touch Green RE",
+        "legalName": ORG_NAME,
+        "email": ORG["email"],
+        "taxID": ORG["gstin"],
+        "identifier": {"@type": "PropertyValue", "propertyID": "CIN", "value": ORG["cin"]},
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": ORG["street"],
+            "addressLocality": ORG["locality"],
+            "addressRegion": ORG["region"],
+            "postalCode": ORG["postcode"],
+            "addressCountry": ORG["country"],
+        },
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": ORG["email"],
+            "telephone": ORG["phone"],
+            "areaServed": "IN",
+        },
         "url": SITE + "/",
         "logo": SITE + "/assets/img/logo-512.png",
         "description": "Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
         "areaServed": "IN",
-        "slogan": "Ideas. People. Solutions.",
+        "slogan": TAGLINE_TEXT,
+        "sameAs": [url for _, _, url, _ in SOCIAL],
     }
     if file == "index.html":
         graph += [org, {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": "Silver Touch Green RE", "publisher": {"@id": SITE + "/#org"}}]
@@ -225,6 +317,19 @@ def related_html(active):
     return '<div class="related">' + "".join(cards[:4]) + "</div>"
 
 
+def root_links(page):
+    """Make relative href/src values root-absolute. The 404 page is served at any
+    depth (/a/b/missing), where "assets/..." or "about.html" would not resolve."""
+    def fix(m):
+        url = m.group(2)
+        if re.match(r"(?:[a-z][a-z0-9+.-]*:|#|/)", url, re.I):
+            return m.group(0)
+        if url.startswith("./"):
+            url = url[2:]
+        return f'{m.group(1)}="/{url}"'
+    return re.sub(r'\b(href|src)="([^"]*)"', fix, page)
+
+
 def render(template, values):
     def sub(m):
         key = m.group(1)
@@ -246,6 +351,7 @@ def build():
         if not m:
             raise ValueError(f"{page_path.name}: missing <!--page {{...}} --> front matter")
         meta = json.loads(m.group(1))
+        meta["description"] = meta["description"].replace("{{tagline}}", TAGLINE_TEXT)
         body = text[m.end():]
         is_home = meta["file"] == "index.html"
         active = meta.get("active", "")
@@ -254,16 +360,19 @@ def build():
             "title": meta["title"],
             "description": meta["description"],
             "slug": meta["slug"],
-            "home": "" if is_home else "index.html",
-            "home_link": "#top" if is_home else "index.html",
+            # Link the home page as ./ (not index.html) so it has one URL (QA-11)
+            "home": "" if is_home else "./",
+            "home_link": "#top" if is_home else "./",
+            "contact_href": "#contact" if "{{contact}}" in body else ("#contact" if is_home else "./#contact"),
             "contact_num": meta.get("contact_num", ""),
             "contact_title": meta.get("contact_title", ""),
             "contact_text": meta.get("contact_text", ""),
             "canonical": page_url(meta["file"]),
-            "og_image": SITE + "/assets/img/og-image.png",
+            "og_image": SITE + "/assets/img/og-image.jpg",
             "jsonld": jsonld(meta, news),
         }
         values.update(blocks)
+        values.update(org_values())
         metas.append(meta)
         for key in ACTIVE_KEYS:
             on = key == active or (key == "solutions" and active in SOLUTION_PAGES)
@@ -271,15 +380,21 @@ def build():
 
         values["related"] = related_html(active)
         values["contact"] = render(partials["contact"], values)
+        head = render(partials["head"], values)
+        if meta.get("noindex"):
+            head = head.replace('<meta name="robots" content="index, follow, max-image-preview:large" />', '<meta name="robots" content="noindex" />')
+            head = re.sub(r'\s*<link rel="canonical"[^>]*>', "", head)
         page = "".join([
-            render(partials["head"], values),
+            head,
             render(partials["header"], values),
             render(body, values),
             render(partials["footer"], values),
         ])
+        if meta.get("root_links"):
+            page = root_links(page)
         (ROOT / meta["file"]).write_text(page)
         built.append(meta["file"])
-    write_seo_files(metas)
+    write_seo_files([m for m in metas if not m.get("noindex")])
     write_rss(news)
     built += ["sitemap.xml", "robots.txt", "watts-up.xml"]
     return built

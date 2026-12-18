@@ -1246,6 +1246,13 @@ ul {
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
 }
+/* One upcoming capability (battery storage, 2027) beside the active cards */
+.dev-wrap--single {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+}
+.dev-wrap--single .dev-list {
+  grid-template-columns: 1fr;
+}
 .dev-item {
   background: rgba(255, 255, 255, 0.6);
   border: 1px solid var(--line);
@@ -1598,6 +1605,39 @@ ul {
   margin-top: 40px;
   max-width: 460px;
 }
+.contact-direct {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 18px 28px;
+  max-width: 560px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+}
+.contact-direct dt {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 6px;
+}
+.contact-direct dd {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.contact-direct a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+.contact-direct a:hover {
+  color: var(--green);
+}
 .form-card {
   background: var(--white);
   border: 1px solid var(--line);
@@ -1723,6 +1763,11 @@ ul {
   max-width: 34ch;
   line-height: 1.45;
 }
+.form-foot small a {
+  color: var(--green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .form-success {
   display: none;
   text-align: center;
@@ -1795,6 +1840,48 @@ ul {
 }
 .footer-links a:hover {
   color: var(--amber);
+}
+.footer-contact {
+  max-width: 30ch;
+  font-size: 14.5px;
+}
+.footer-contact h4 {
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+.footer-contact li + li {
+  margin-top: 10px;
+}
+.footer-contact address {
+  font-style: normal;
+  line-height: 1.55;
+}
+.footer-contact a {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.footer-contact a:hover {
+  color: var(--amber);
+}
+.footer-ids {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.footer-ids i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.6;
 }
 .footer-word {
   display: block;
@@ -3051,7 +3138,8 @@ h4 {
   .hero-copy {
     align-items: stretch;
   }
-  .hero-pill {
+  .hero-pill,
+  .hero-tagline {
     align-self: flex-start;
   }
   .hero h1 {
@@ -3234,4 +3322,273 @@ h4 {
   background: #fbeae6;
   color: #8c2a14;
   font-size: 14px;
+}
+/* Let the contact column shrink to the phone's width instead of its widest line */
+.contact-copy {
+  min-width: 0;
+}
+
+/* Social profile icons: footer (white on green) and contact card (ink on white) */
+.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 0;
+  list-style: none;
+}
+.social a {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: var(--white);
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.footer-contact .social a {
+  text-decoration: none;
+}
+.social a:hover,
+.social a:focus-visible {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
+.social svg {
+  width: 17px;
+  height: 17px;
+}
+.social--light {
+  margin-top: 2px;
+}
+.social--light a {
+  width: 36px;
+  height: 36px;
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.social--light a:hover,
+.social--light a:focus-visible {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.footer-contact .social li + li {
+  margin-top: 0;
+}
+
+/* ---------- Tagline "Power in every hand." ---------- */
+
+/* Hero: the tagline sits above the headline in a glass pill with the mark */
+.hero-tagline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 6px 18px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px -16px rgba(30, 80, 110, 0.5);
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.hero-tagline .ht-mark {
+  width: 46px;
+  height: 28px;
+  flex: none;
+}
+.hero-tagline em {
+  font-style: normal;
+  color: var(--green);
+  background: linear-gradient(var(--amber-soft), var(--amber-soft)) 0 88% / 100% 0.32em no-repeat;
+}
+.footer-tagline {
+  margin-top: 20px;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--white);
+}
+.footer-tagline em {
+  font-style: normal;
+  color: var(--amber);
+}
+.footer-tagline span[lang="gu"] {
+  display: block;
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--night-muted);
+  font-family: "Noto Sans Gujarati", "Gujarati Sangam MN", "Gujarati MT", Shruti, var(--font-sans);
+}
+
+/* ---------- Enquiry card: call / WhatsApp strip above the form ---------- */
+
+.form-card > .form-quick {
+  position: relative;
+  z-index: 1;
+}
+.form-quick {
+  margin-bottom: 22px;
+}
+.form-quick p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+.form-quick .fq-num {
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: none;
+}
+.fq-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.fq-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.fq-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  flex: none;
+}
+.fq-btn:hover,
+.fq-btn:focus-visible {
+  border-color: var(--green);
+  color: var(--green);
+}
+.fq-btn--wa {
+  background: #1a7f43;
+  border-color: #1a7f43;
+  color: var(--white);
+}
+.fq-btn--wa:hover,
+.fq-btn--wa:focus-visible {
+  background: #17703c;
+  border-color: #17703c;
+  color: var(--white);
+}
+.fq-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.fq-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* ---------- Floating WhatsApp chat button (every page) ---------- */
+
+.wa-float {
+  --wa-size: 58px;
+  --wa-gap: 24px;
+  position: fixed;
+  right: calc(var(--wa-gap) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--wa-gap) + env(safe-area-inset-bottom, 0px));
+  z-index: 35; /* under the nav (50) and the open mobile menu (40) */
+  display: grid;
+  place-items: center;
+  width: var(--wa-size);
+  height: var(--wa-size);
+  border-radius: 50%;
+  background: #25d366; /* WhatsApp green */
+  color: #fff;
+  box-shadow: 0 10px 24px -8px rgba(7, 94, 84, 0.55), 0 2px 6px rgba(0, 0, 0, 0.14);
+  /* --wa-lift keeps it above the footer as the footer scrolls in (set in main.js);
+     it is not transitioned, so the button moves with the page */
+  translate: 0 calc(-1 * var(--wa-lift, 0px));
+  transition: transform 0.25s var(--ease), box-shadow 0.25s, opacity 0.25s, visibility 0.25s;
+}
+.wa-float svg {
+  width: 32px;
+  height: 32px;
+}
+.wa-float::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #25d366;
+  z-index: -1;
+  animation: wa-pulse 2.6s ease-out 1.5s infinite;
+}
+@keyframes wa-pulse {
+  0% { transform: scale(1); opacity: 0.45; }
+  70%, 100% { transform: scale(1.45); opacity: 0; }
+}
+.wa-float:hover,
+.wa-float:focus-visible {
+  transform: scale(1.07);
+  box-shadow: 0 14px 30px -8px rgba(7, 94, 84, 0.6), 0 3px 8px rgba(0, 0, 0, 0.16);
+}
+.wa-float:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+/* Out of the way: while a form field has focus (phone keyboard), with the mobile
+   menu open, and once the footer fills the screen (it has its own WhatsApp link) */
+.wa-float.is-away,
+.nav-open .wa-float {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+@media (max-width: 700px) {
+  .wa-float {
+    --wa-size: 54px;
+    --wa-gap: 16px;
+  }
+  .wa-float svg {
+    width: 30px;
+    height: 30px;
+  }
+  /* Room beside the enquiry submit button and the footer bar for the floating button */
+  .form-foot,
+  .footer-bottom {
+    padding-right: 66px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float::before {
+    animation: none;
+    opacity: 0;
+  }
+  .wa-float {
+    transition: none;
+  }
+}
+@media print {
+  .wa-float {
+    display: none;
+  }
 }

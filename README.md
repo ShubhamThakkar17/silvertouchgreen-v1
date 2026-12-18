@@ -25,7 +25,8 @@ Open http://localhost:8080.
 
 ```
 index.html, about.html, commercial-industrial-solar.html, battery-storage.html,
-floating-solar.html, hybrid-solar-wind.html, public-infrastructure.html
+floating-solar.html, hybrid-solar-wind.html, public-infrastructure.html,
+watts-up.html, privacy.html, 404.html
                         Generated pages (do not edit directly)
 src/pages/              Page sources with hand-drawn inline SVG illustrations
 src/partials/           head, header (nav, logo symbols, transition curtain), contact, footer
@@ -48,21 +49,31 @@ Follows the Silver Touch brand guidelines (v1.0, November 2026). Silver Touch Gr
 - **Which version where:** full colour on white or cream (nav, cards, diagrams); all white on the dark green bands, footer and page transition, as the guidelines direct for dark grounds. The horizontal lockup in the nav is 167px wide (guideline minimum on screen: 120px).
 - **Colours:** brand green `#298D22` (marks, illustration fills, large highlighted words) and light gold `#FFD64D` (badges, chips, highlighter strokes, highlights on dark), black type on cream `#F5F1E8` and white. Primary buttons fade from `#FFE07A` into gold `#FFC400`, the midpoint of the group gradient. The logo keeps its solid `#FFB100` bolt. Buttons and small green text use `#1C6A17`, the same green deepened to pass WCAG AA. Dark bands use the guidelines' Green RE gradient (`#072410` to `#11501A`). As a sub-brand, Green RE never uses the green-to-orange group gradient.
 - **Type:** Plus Jakarta Sans throughout, self-hosted as one variable file (`assets/fonts/`). Headings Bold, body Regular, Medium for emphasis; labels are uppercase with wide tracking, as in the guidelines.
-- **Details:** amber highlighter strokes under key words, the open hand as a faint cropped watermark (as on the guidelines' dark slides), a green/amber strip on the enquiry card, and the "Ideas · People · Solutions" tagline in the footer.
+- **Details:** amber highlighter strokes under key words, the open hand as a faint cropped watermark (as on the guidelines' dark slides), a green/amber strip on the enquiry card, and the brand tagline "Power in every hand." (Gujarati: દરેક હાથમાં ઊર્જા), which goes with the hand-holding-the-bolt logo. It lives in `TAGLINE` in `tools/build_site.py` and appears in a pill above the home headline, in the footer (with the Gujarati line), in the footer bottom bar, as `slogan` in the Organization JSON-LD, in the home meta description and on the share image (`tools/og/og.html`, rendered with `node tools/render_og.js`).
+
+## Company details
+
+The public company details (legal name, email, phone, registered office, CIN, GSTIN) live in one place, `ORG` in `tools/build_site.py`. The build puts them in the footer, the contact section, the privacy notice and the Organization JSON-LD (`legalName`, `address`, `contactPoint` with email and telephone). The phone number is a tap-to-call `tel:` link, and the same number is offered for WhatsApp chat (`org_whatsapp`, a `wa.me` link with a short opening message filled in) in the contact details, in a call/WhatsApp strip at the top of the enquiry card and in the footer. A floating WhatsApp button (bottom right, every page) uses the same number and the opening message in `ORG["whatsapp_message"]`; `main.js` keeps it above the footer as the footer scrolls in, and hides it once the footer fills the screen, while the mobile menu is open and, on phones, while a form field has focus. The social profiles (X @silvertouchre, Facebook, Instagram and LinkedIn) live in `SOCIAL` in the same file: they appear as icons in the footer and the contact section, as `sameAs` in the Organization JSON-LD and as `twitter:site`.
+
+## Privacy notice, 404 and redirects
+
+- `privacy.html` is the privacy notice linked from the enquiry form and the footer. Update it (and its "Last updated" date) whenever form handling, hosting or tracking changes.
+- `404.html` is served by Vercel for any unknown URL. Its front matter sets `"noindex": true` (no canonical, kept out of the sitemap) and `"root_links": true`, which makes its relative links root-absolute so it works at any depth.
+- `vercel.json` permanently redirects `/index.html` to `/`. Pages link to the home page as `./` and `./#section`, never `index.html`.
 
 ## Sections and their motion graphics
 
 | # | Section | Visual |
 |---|---------|--------|
-| 01 | Hero | Centred headline over an animated sky with drifting clouds. Below it, a landscape rises into place on load: the sun comes up, panels lay down and turbines spin. Every asset is one of the five solutions (factory rooftop solar, battery storage, solar farm with wind turbines, government building, reservoir with floating panels), and its label pin opens that solution further down the page. Layers move at different speeds on scroll. |
-| 02 | Core strengths | Factory with a rooftop array and load meter; civic building with a ground-mount array; delivery stages lighting up in sequence; a technology selector cycling through solar, wind and battery. |
-| 03 | About | Scroll-revealed statement, plus a site plan where the underutilised rooftop and the available land fill with modules as you scroll. |
-| 04 | Solutions | Five-panel accordion that opens on hover (desktop) or tap, and auto-advances until someone interacts: C&I solar (sun arc against a grid/solar supply mix), public sector (compliance stamps), BESS (day charging, night-shift discharging), hybrid (solar, wind and combined curves) and floating solar (bobbing arrays on water). |
-| 05 | Focus areas | Two active focus cards and three "in development" capabilities. |
-| 06 | Why us | Pinned scroll scene in which a tangle of six contractors resolves into one accountable hub, followed by six animated value cards. |
-| 07 | Process | Five stages joined by a progress line that draws as you scroll. |
-| 08 | Global vision | Dotted world map (Natural Earth land mask) with routes from India to the UK and Asia-Pacific. |
-| 09 | Contact | Enquiry form with name, company, email, phone, location, energy requirement and facility type. |
+| – | Hero | Centred headline over an animated sky with drifting clouds. Below it, a landscape rises into place on load: the sun comes up, panels lay down and turbines spin. Every asset is one of the five solutions (factory rooftop solar, battery storage, solar farm with wind turbines, government building, reservoir with floating panels), and its label pin opens that solution further down the page. Layers move at different speeds on scroll. |
+| 01 | Core strengths | Factory with a rooftop array and load meter; civic building with a ground-mount array; delivery stages lighting up in sequence; a technology selector cycling through solar, wind and battery. |
+| 02 | About | Scroll-revealed statement, plus a site plan where the underutilised rooftop and the available land fill with modules as you scroll. |
+| 03 | Solutions | Five-panel accordion that opens on hover (desktop) or tap, and auto-advances until someone interacts: C&I solar (sun arc against a grid/solar supply mix), public sector (compliance stamps), BESS (day charging, night-shift discharging), hybrid (solar, wind and combined curves) and floating solar (bobbing arrays on water). |
+| 04 | Focus areas | Four "active now" cards (C&I solar, government projects, hybrid solar + wind, floating solar), then battery storage (assembly in Dholera from 2027). |
+| 05 | Why us | Pinned scroll scene in which a tangle of six contractors resolves into one accountable hub, followed by six animated value cards. |
+| 06 | Process | Five stages joined by a progress line that draws as you scroll. |
+| 07 | Global vision | Dotted world map (Natural Earth land mask) with routes from India to the UK and Asia-Pacific. |
+| 08 | Contact | Enquiry form with name, company, email, phone, location, energy requirement and facility type, plus the company email, phone number and registered office. |
 
 ## Inner pages
 
@@ -83,7 +94,7 @@ To add a story, add an entry to `src/data/news.json` and run the build. Write th
 
 ## SEO
 
-The build adds a canonical URL, Open Graph and Twitter tags, and JSON-LD to every page (Organization and WebSite on the home page, BreadcrumbList on inner pages, CollectionPage on Watt's Up). It also writes `sitemap.xml` and `robots.txt`. The canonical host is `https://www.silvertouchgreen.com` (`SITE` in `tools/build_site.py`). The share image `assets/img/og-image.png`, `assets/img/logo-512.png` and `assets/img/apple-touch-icon.png` are rendered by `node tools/render_og.js` (the share card from `tools/og/og.html`). After going live, submit the sitemap in Google Search Console.
+The build adds a canonical URL, Open Graph and Twitter tags, and JSON-LD to every page (Organization and WebSite on the home page, BreadcrumbList on inner pages, CollectionPage on Watt's Up). It also writes `sitemap.xml` and `robots.txt`. The canonical host is `https://www.silvertouchgreen.com` (`SITE` in `tools/build_site.py`). The share image `assets/img/og-image.jpg`, `assets/img/logo-512.png` and `assets/img/apple-touch-icon.png` are rendered by `node tools/render_og.js` (the share card from `tools/og/og.html`). After going live, submit the sitemap in Google Search Console.
 
 ## BESS assembly launch (Dholera, Gujarat, 2027)
 
@@ -106,5 +117,4 @@ Animations pause while off-screen and respect `prefers-reduced-motion`.
 ## Before launch
 
 - **Form endpoint:** enquiries go to a Google Sheet, and each one emails shubham.thakkar@silvertouchgreen.com, through a small Google Apps Script. Follow [integrations/google-sheets/README.md](integrations/google-sheets/README.md) (about 5 minutes), then paste the web app URL into `data-endpoint` on `<form id="enquiry-form">`. Until then the form validates and shows its thank-you message but sends nothing. Any endpoint that accepts a URL-encoded POST (Formspree, for example) also works.
-- **Contact details:** add verified email, phone and address details to the contact section and footer.
 - **Copy review:** the inner-page copy comes straight from the copywriter's documents and still needs sign-off. See the content flags in the review notes (claims such as "10 to 15%" and "guaranteed / risk-free" wording).

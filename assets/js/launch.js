@@ -427,7 +427,7 @@
       placeCard();
       if (animate && hasGsap) {
         gsap.fromTo(card, { opacity: 0, scale: 0.15 }, { opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.4)" });
-        gsap.fromTo($$(".lp-in > *", card), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, delay: 0.35, ease: "power2.out" });
+        gsap.fromTo($$(".lp-in > *", card), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.06, delay: 0.35, ease: "power2.out", clearProps: "transform" });
       } else { card.style.opacity = 1; card.style.transform = "none"; }
     }
     function hideCard() {

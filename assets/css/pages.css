@@ -99,6 +99,34 @@
   color: var(--muted);
   line-height: 1.4;
 }
+/* Availability chip next to each solution (QA-05) */
+.nm-status {
+  display: inline-block;
+  vertical-align: 2px;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-style: normal;
+  font-family: var(--font-label);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  background: rgba(28, 106, 23, 0.1);
+  color: var(--green-deep);
+}
+.nm-status--soon {
+  background: rgba(255, 196, 0, 0.28);
+}
+.nm-status--dev {
+  background: rgba(233, 161, 0, 0.14);
+  color: #6b4a00;
+}
+.mm-sub .nm-status {
+  margin-left: 2px;
+  font-size: 9px;
+}
 .nm-ico {
   width: 36px;
   height: 36px;
@@ -1309,4 +1337,60 @@ html:not(.js) .story-stage [data-layer] {
 }
 .co2 {
   animation: blink 2.6s ease-in-out infinite;
+}
+
+/* ---------- Privacy notice and 404 ---------- */
+
+.sub-hero--plain .container {
+  max-width: 920px;
+}
+.sub-hero--plain h1 {
+  max-width: 20ch;
+}
+.sub-hero--404 .tag {
+  margin-bottom: 20px;
+}
+.nf-sub {
+  margin: 56px 0 16px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.legal {
+  max-width: 920px;
+}
+.legal h2 {
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 40px 0 12px;
+}
+.legal h2:first-child {
+  margin-top: 0;
+}
+.legal p,
+.legal li {
+  max-width: 70ch;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.legal p + p {
+  margin-top: 12px;
+}
+.legal ul {
+  margin: 10px 0 12px;
+  padding-left: 1.2em;
+  list-style: disc;
+}
+.legal li + li {
+  margin-top: 6px;
+}
+.legal a {
+  color: var(--green);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
