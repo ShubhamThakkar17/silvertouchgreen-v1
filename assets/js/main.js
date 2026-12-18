@@ -879,7 +879,13 @@
       setBusy(true);
       if (errorEl) errorEl.hidden = true;
       var endpoint = formEl.getAttribute("data-endpoint");
-      var done = function () { card.classList.add("is-sent"); };
+      // On success, go to the thank-you page so the submission can be tracked as a
+      // conversion (GA4 via Google Tag Manager). The in-page "sent" state stays as a
+      // fallback in case navigation is blocked.
+      var done = function () {
+        card.classList.add("is-sent");
+        window.location.assign("/thank-you.html");
+      };
       if (endpoint) {
         // URL-encoded body: a "simple" CORS request that Google Apps Script
         // (and services such as Formspree) read without a preflight.

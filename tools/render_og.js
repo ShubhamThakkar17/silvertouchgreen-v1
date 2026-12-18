@@ -1,11 +1,15 @@
-// Renders the social share card, a raster logo for structured data and the Apple touch icon.
+// Renders the social share card and a raster logo for structured data.
 // Usage (needs Playwright + Chromium): node tools/render_og.js
+const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
 
 (async () => {
   const root = path.resolve(__dirname, "..");
-  const mark = "file://" + path.join(root, "assets/img/brand/silver-touch-green-re-symbol-full-colour.svg");
+  // Inlined as a data URI: a page made with setContent() is about:blank, and Chromium will not
+  // load a file:// image into it (it rendered a broken-image icon into logo-512.png).
+  const mark = "data:image/svg+xml;base64," + fs.readFileSync(
+    path.join(root, "assets/img/brand/silver-touch-green-re-symbol-full-colour.svg")).toString("base64");
   const browser = await chromium.launch();
 
   const og = await browser.newPage({ viewport: { width: 1200, height: 630 } });
@@ -21,12 +25,12 @@ const { chromium } = require("playwright");
       '<body style="margin:0;display:grid;place-items:center;width:' + size + "px;height:" + size + 'px;background:#fff">' +
       '<img src="' + mark + '" style="width:' + markWidth + 'px" /></body>'
     );
-    await page.waitForTimeout(300);
+    await page.waitForFunction(() => document.images[0].complete && document.images[0].naturalWidth > 0);
     await page.screenshot({ path: path.join(root, file) });
   }
-  await markTile(512, 380, "assets/img/logo-512.png");
-  await markTile(180, 140, "assets/img/apple-touch-icon.png");
+  await markTile(512, 380, "assets/img/silver-touch-green-re-logo-512.png");
+  // The Apple touch icon and the favicons are drawn from assets/img/favicon.svg, not here.
 
   await browser.close();
-  console.log("wrote assets/img/og-image.jpg, assets/img/logo-512.png and assets/img/apple-touch-icon.png");
+  console.log("wrote assets/img/og-image.jpg and assets/img/silver-touch-green-re-logo-512.png");
 })();

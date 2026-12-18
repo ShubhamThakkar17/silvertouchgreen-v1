@@ -223,7 +223,7 @@ def jsonld(meta, news):
             "areaServed": "IN",
         },
         "url": SITE + "/",
-        "logo": SITE + "/assets/img/logo-512.png",
+        "logo": SITE + "/assets/img/silver-touch-green-re-logo-512.png",
         "description": "Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
         "areaServed": "IN",
         "slogan": TAGLINE_TEXT,
@@ -370,6 +370,9 @@ def build():
             "canonical": page_url(meta["file"]),
             "og_image": SITE + "/assets/img/og-image.jpg",
             "jsonld": jsonld(meta, news),
+            # Google Search Console ownership check, homepage only
+            "site_verification": ('  <meta name="google-site-verification" content="cKiMHn5MHCyzrKz2gWsohwpe8n0RZoIzbl3FpwDnSiw" />\n'
+                                  if is_home else ""),
         }
         values.update(blocks)
         values.update(org_values())
