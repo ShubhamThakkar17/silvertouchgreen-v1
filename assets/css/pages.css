@@ -1394,3 +1394,503 @@ html:not(.js) .story-stage [data-layer] {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ==========================================================================
+   Gujarati / English pages (residential rooftop solar)
+   Every text is written twice, <span class="l-gu" lang="gu"> and <span class="l-en">.
+   head.html sets html[data-lang] before paint; Gujarati is the default, also without JS.
+   ========================================================================== */
+
+html:not([data-lang="en"]) .l-en,
+html[data-lang="en"] .l-gu {
+  display: none !important;
+}
+/* Gujarati type: no negative or wide tracking, taller lines for the vowel signs above
+   and below the letters, and small uppercase-style labels a size up */
+.l-gu {
+  letter-spacing: 0;
+}
+.h-display .l-gu,
+.h-section .l-gu,
+.sub-hero h1 .l-gu {
+  line-height: 1.32;
+}
+.js .split .l-gu .wd {
+  padding: 0.12em 0 0.24em;
+  margin: -0.12em 0 -0.24em;
+}
+.mono .l-gu,
+.tag .l-gu,
+.status .l-gu,
+.field label .l-gu,
+.flabel .l-gu,
+.contact-direct dt .l-gu,
+.hero-card-head .l-gu {
+  font-size: 1.2em;
+  line-height: 1.35;
+}
+.ill text.l-gu {
+  font-size: 11px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ill text.l-gu.t7 {
+  font-size: 9.5px;
+}
+.ill text.l-gu.t8 {
+  font-size: 10px;
+}
+html:not([data-lang="en"]) .btn .roll:has(> span > .l-gu) {
+  height: 1.6em;
+}
+html:not([data-lang="en"]) .btn .roll:has(> span > .l-gu) > span {
+  line-height: 1.6;
+}
+
+/* Language switch */
+.res-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-bottom: 20px;
+}
+.sub-hero .res-top .status {
+  margin-bottom: 0;
+}
+.lang-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1px solid var(--line-2);
+}
+.lang-switch button {
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.lang-switch button:hover {
+  color: var(--green);
+}
+.lang-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+.lang-switch button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+html:not(.js) .lang-switch {
+  display: none;
+}
+
+/* Hero: subsidy chip, WhatsApp button, the falling bill */
+.res-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 8px 18px 8px 9px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  box-shadow: 0 12px 26px -18px rgba(17, 17, 17, 0.6);
+  transition: transform 0.3s var(--ease);
+}
+.res-chip:hover {
+  transform: translateY(-2px);
+}
+.res-chip svg {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  fill: var(--white);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sub-hero .res-chip + .hero-actions {
+  margin-top: 22px;
+}
+.res-tnc {
+  margin: 10px 0 0 6px;
+  font-size: 13px;
+  color: var(--muted, rgba(17, 17, 17, 0.6));
+}
+.sub-hero .res-tnc + .hero-actions {
+  margin-top: 22px;
+}
+.btn--wa .chip {
+  background: #1a7f43;
+  color: var(--white);
+}
+.btn--wa .chip svg {
+  width: 18px;
+  height: 18px;
+}
+.btn--wa:hover .chip svg {
+  animation: none;
+}
+.res-fall {
+  transform-box: fill-box;
+  animation: res-fall 2.4s ease-in-out infinite;
+}
+@keyframes res-fall {
+  0%, 100% { transform: translateY(-5px); }
+  50% { transform: translateY(6px); }
+}
+
+/* Notes under a section */
+.res-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--amber);
+}
+.res-note svg {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.res-note p {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.res-note b {
+  color: var(--ink);
+}
+.res-fine {
+  margin-top: 18px;
+  max-width: 82ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Subsidy cards */
+.sub-grid {
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.sub-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sub-head .mono {
+  color: var(--green);
+  font-weight: 700;
+}
+.sub-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.sub-badge--soft {
+  background: rgba(28, 106, 23, 0.1);
+  color: var(--green-deep);
+}
+.sub-rows {
+  display: grid;
+  margin-top: 4px;
+}
+.sub-rows > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 14px;
+  padding: 14px 0;
+  border-top: 1px dashed var(--line-2);
+}
+.sub-rows dt {
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.sub-rows dd,
+.sub-amt {
+  margin: 0;
+  color: var(--brand-green);
+  font-size: clamp(28px, 2.8vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.b-card p.sub-amt {
+  color: var(--brand-green);
+  font-size: clamp(28px, 2.8vw, 38px);
+}
+.sub-card--top {
+  border-color: var(--amber);
+  box-shadow: inset 0 0 0 1px var(--amber);
+}
+.b-card.sub-card--date p.sub-amt {
+  color: var(--ink);
+  font-size: clamp(24px, 2.2vw, 30px);
+}
+.sub-cal {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* System sizes */
+.size-card {
+  gap: 10px;
+}
+.size-kw {
+  font-size: 44px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.size-kw small {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.size-kw--word {
+  font-size: 30px;
+  line-height: 1.25;
+}
+.b-card p.size-units {
+  color: var(--green);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* How it works: six steps */
+.res-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.res-steps li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 24px 26px;
+  border-radius: var(--radius);
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+.rs-n {
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--green);
+  color: var(--white);
+  font-family: var(--font-label);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.rs-ico {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--brand-green);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.res-steps h3 {
+  margin-top: 14px;
+  padding-right: 40px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.res-steps p {
+  color: var(--ink-2);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.res-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.res-inline--wa {
+  margin-top: 22px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #1a7f43;
+  color: var(--white);
+  text-decoration: none;
+}
+.res-inline--wa svg {
+  width: 14px;
+  height: 14px;
+}
+.res-inline--wa:hover {
+  background: #17703c;
+}
+
+/* FAQ: native details/summary, so it works with the keyboard and without JS */
+.faq-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: start;
+}
+.faq {
+  border-top: 1px solid var(--line-2);
+}
+.faq details {
+  border-bottom: 1px solid var(--line-2);
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 2px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+  list-style: none;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--line-2);
+  background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 3v10M3 8h10' fill='none' stroke='%23111111' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+  transition: transform 0.35s var(--ease), background-color 0.25s, border-color 0.25s;
+}
+.faq summary:hover::after {
+  border-color: var(--green);
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+  background-color: var(--amber);
+  border-color: var(--amber);
+}
+.faq summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.faq-a {
+  padding: 0 52px 22px 2px;
+}
+.faq-a p {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Enquiry form for homes */
+.flabel {
+  font-family: var(--font-label);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.flabel em {
+  font-style: normal;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.field.has-error .chips input + span {
+  border-color: #c2412d;
+}
+.form-success-wa {
+  margin-top: 22px;
+}
+.form-success:focus {
+  outline: none;
+}
+
+@media (max-width: 1020px) {
+  .sub-grid,
+  .res-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sub-grid .sub-card--top {
+    grid-column: 1 / -1;
+  }
+  .faq-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .sub-grid,
+  .res-steps {
+    grid-template-columns: 1fr;
+  }
+  .faq summary {
+    font-size: 16.5px;
+  }
+  .faq-a {
+    padding-right: 8px;
+  }
+  .res-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .res-fall {
+    animation: none;
+  }
+}
+/* units keep their case inside uppercase labels (kW, not KW) */
+.kw {
+  text-transform: none;
+}

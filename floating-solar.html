@@ -45,6 +45,9 @@
   <link rel="stylesheet" href="assets/css/news.css" />
   <script>
     document.documentElement.classList.add('js');
+    // Gujarati / English pages (spans .l-gu and .l-en): Gujarati unless the visitor chose English.
+    // Set before paint so the other language never flashes. Stored by main.js (stg-lang).
+    (function () { var l = 'gu'; try { if (localStorage.getItem('stg-lang') === 'en') l = 'en'; } catch (e) {} document.documentElement.setAttribute('data-lang', l); })();
     // Arriving from another page of this site: start behind the transition curtain.
     try { if (sessionStorage.getItem('stg-pt')) { document.documentElement.classList.add('pt-enter'); sessionStorage.removeItem('stg-pt'); } } catch (e) {}
   </script>
@@ -105,6 +108,7 @@
           <div class="nav-drop">
             <button type="button" class="nav-drop-btn is-active" aria-expanded="false" aria-controls="sol-menu">Solutions <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></button>
             <div class="nav-menu" id="sol-menu">
+            <a href="residential-rooftop-solar.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V10l7-5.5 7 5.5v8Z" /><path d="M6.5 8.6 10 6l3.5 2.6M8 18v-4.5h4V18" /></svg><span><b>Rooftop solar for homes <em class="nm-status">Now</em></b><small>PM Surya Ghar subsidy help, for homes across Gujarat</small></span></a>
             <a href="commercial-industrial-solar.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" /></svg><span><b>C&amp;I solar EPC <em class="nm-status">Now</em></b><small>Rooftop and ground-mount systems for plants and commercial sites</small></span></a>
             <a href="public-infrastructure.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8 10 3.5 18 8ZM3.5 17.5h13M4.5 9.5v6M8 9.5v6M12 9.5v6M15.5 9.5v6" /></svg><span><b>Public infrastructure <em class="nm-status">Now</em></b><small>Compliant systems for government buildings and utilities</small></span></a>
             <a href="battery-storage.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="10" rx="1.5" /><path d="M15.5 8.5h2v4h-2M5.5 8.5v4M8.5 8.5v4M11.5 8.5v4" /></svg><span><b>Battery storage <em class="nm-status nm-status--soon">2027</em></b><small>Peak shaving, backup power and solar shifting</small></span></a>
@@ -130,6 +134,7 @@
     <a href="about.html">About</a>
     <div class="mm-group">
       <span class="mono">Solutions</span>
+      <a href="residential-rooftop-solar.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V10l7-5.5 7 5.5v8Z" /><path d="M6.5 8.6 10 6l3.5 2.6M8 18v-4.5h4V18" /></svg>Rooftop solar for homes <em class="nm-status">Now</em></a>
       <a href="commercial-industrial-solar.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" /></svg>C&amp;I solar EPC <em class="nm-status">Now</em></a>
       <a href="public-infrastructure.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8 10 3.5 18 8ZM3.5 17.5h13M4.5 9.5v6M8 9.5v6M12 9.5v6M15.5 9.5v6" /></svg>Public infrastructure <em class="nm-status">Now</em></a>
       <a href="battery-storage.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="10" rx="1.5" /><path d="M15.5 8.5h2v4h-2M5.5 8.5v4M8.5 8.5v4M11.5 8.5v4" /></svg>Battery storage <em class="nm-status nm-status--soon">2027</em></a>
@@ -423,7 +428,7 @@
     <section class="sub-section" aria-labelledby="related-title" style="padding-top:0">
       <div class="container">
         <div class="section-head" style="margin-bottom:28px"><h2 id="related-title" class="h-section" style="font-size:clamp(24px,2.6vw,34px)">Other solutions</h2></div>
-        <div class="related"><a href="commercial-industrial-solar.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" /></svg><b>C&amp;I solar EPC</b><small>Rooftop and ground-mount systems for plants and commercial sites</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a><a href="public-infrastructure.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8 10 3.5 18 8ZM3.5 17.5h13M4.5 9.5v6M8 9.5v6M12 9.5v6M15.5 9.5v6" /></svg><b>Public infrastructure</b><small>Compliant systems for government buildings and utilities</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a><a href="battery-storage.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="10" rx="1.5" /><path d="M15.5 8.5h2v4h-2M5.5 8.5v4M8.5 8.5v4M11.5 8.5v4" /></svg><b>Battery storage</b><small>Peak shaving, backup power and solar shifting</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a><a href="hybrid-solar-wind.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 18V8M13 8V2.5M13 8l4.5 2.6M13 8l-4.5 2.6M2 18h16" /><path d="M2.5 15.5 8 13.5" /></svg><b>Hybrid solar + wind</b><small>Two resources, planned around your site</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a></div>
+        <div class="related"><a href="residential-rooftop-solar.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V10l7-5.5 7 5.5v8Z" /><path d="M6.5 8.6 10 6l3.5 2.6M8 18v-4.5h4V18" /></svg><b>Rooftop solar for homes</b><small>Solar for your home, with help on the PM Surya Ghar subsidy</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a><a href="commercial-industrial-solar.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" /></svg><b>C&amp;I solar EPC</b><small>Rooftop and ground-mount systems for plants and commercial sites</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a><a href="public-infrastructure.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8 10 3.5 18 8ZM3.5 17.5h13M4.5 9.5v6M8 9.5v6M12 9.5v6M15.5 9.5v6" /></svg><b>Public infrastructure</b><small>Compliant systems for government buildings and utilities</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a><a href="battery-storage.html" data-reveal><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="10" rx="1.5" /><path d="M15.5 8.5h2v4h-2M5.5 8.5v4M8.5 8.5v4M11.5 8.5v4" /></svg><b>Battery storage</b><small>Peak shaving, backup power and solar shifting</small><span class="go">Explore<svg><use href="#i-arrow" /></svg></span></a></div>
       </div>
     </section>
 
@@ -491,7 +496,7 @@
               </div>
               <span class="fq-or mono">or send us your details</span>
             </div>
-            <form id="enquiry-form" novalidate action="#" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbybiIRwXT5dBrS2jRH83w7fGjL4omZAZFeS4jCqRV0hsSTh8CnpU1t8jQBKR26QKXKudg/exec">
+            <form id="enquiry-form" data-form="enquiry" novalidate action="#" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbybiIRwXT5dBrS2jRH83w7fGjL4omZAZFeS4jCqRV0hsSTh8CnpU1t8jQBKR26QKXKudg/exec">
               <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
               <div class="form-grid">
                 <div class="field">
@@ -517,11 +522,13 @@
                 <div class="field full">
                   <label>Facility type <em>(optional)</em></label>
                   <div class="chips" role="group" aria-label="Facility type">
+                    <label><input type="radio" name="facility" value="Home / residential" /><span>Home / residential</span></label>
                     <label><input type="radio" name="facility" value="Industrial" /><span>Industrial</span></label>
                     <label><input type="radio" name="facility" value="Commercial" /><span>Commercial</span></label>
                     <label><input type="radio" name="facility" value="Government / public" /><span>Government / public</span></label>
                     <label><input type="radio" name="facility" value="Other" /><span>Other</span></label>
                   </div>
+                  <p class="field-hint" data-home-hint hidden>For your home, company is optional. Want help with the PM Surya Ghar subsidy? See <a href="residential-rooftop-solar.html">rooftop solar for homes</a>.</p>
                 </div>
                 <div class="field">
                   <label for="f-location">Project location</label>
@@ -572,12 +579,13 @@
             <svg class="brand-stack" viewBox="0 0 516 511" aria-hidden="true"><use href="#logo-stack" /></svg>
           </a>
           <p class="footer-tagline">Power in <em>every hand.</em> <span lang="gu">દરેક હાથમાં ઊર્જા</span></p>
-          <p style="margin-top:12px;max-width:34ch;font-size:14.5px">Renewable energy solutions for industrial, commercial and government facilities.</p>
+          <p style="margin-top:12px;max-width:34ch;font-size:14.5px">Rooftop solar for homes, and renewable energy for industrial, commercial and government facilities.</p>
         </div>
         <div class="footer-links">
           <div>
             <h4>Solutions</h4>
             <ul>
+              <li><a href="residential-rooftop-solar.html">Rooftop solar for homes</a></li>
               <li><a href="commercial-industrial-solar.html">C&amp;I solar EPC</a></li>
               <li><a href="public-infrastructure.html">Public infrastructure</a></li>
               <li><a href="battery-storage.html">Battery storage</a></li>

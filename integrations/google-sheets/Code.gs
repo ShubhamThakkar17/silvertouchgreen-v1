@@ -12,7 +12,10 @@ var NOTIFY_TO = 'shubham.thakkar@silvertouchgreen.com';
 // Tab that stores the enquiries. It is created on the first submission.
 var SHEET_NAME = 'Enquiries';
 
-// Form fields, in column order. Names match the inputs in index.html.
+// Form fields, in column order. Names match the inputs of both enquiry forms
+// (src/partials/contact.html and contact_residential.html). The home form sends
+// company "Home (residential)", facility "Residential", the monthly bill in "energy",
+// the PIN inside "location" and its other answers inside "notes".
 var FIELDS = [
   { key: 'name', label: 'Name' },
   { key: 'company', label: 'Company' },
@@ -34,7 +37,8 @@ function doPost(e) {
   FIELDS.forEach(function (f) {
     values[f.key] = String(p[f.key] || '').trim().slice(0, 2000);
   });
-  if (!values.name || !values.email) return json_({ ok: false, error: 'missing_fields' });
+  // A name and a way to reach them: email OR phone (the home form makes email optional)
+  if (!values.name || (!values.email && !values.phone)) return json_({ ok: false, error: 'missing_fields' });
 
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
@@ -77,10 +81,13 @@ function notify_(v) {
   var html = '<div style="font-family:Arial,sans-serif;font-size:14px">' +
     '<p style="color:#0B4026;font-size:16px;font-weight:bold">New enquiry from the website</p>' +
     '<table style="border-collapse:collapse">' + rows + '</table>' +
-    '<p style="color:#627567;font-size:12px">Saved to the "' + SHEET_NAME + '" sheet. Reply to this email to answer the enquirer directly.</p></div>';
+    '<p style="color:#627567;font-size:12px">Saved to the "' + SHEET_NAME + '" sheet.' +
+    (v.email ? ' Reply to this email to answer the enquirer directly.' : ' No email given: call or WhatsApp ' + escape_(v.phone) + '.') + '</p></div>';
   var opts = {
     to: NOTIFY_TO,
-    subject: 'New website enquiry: ' + (v.company || v.name),
+    subject: v.facility === 'Residential'
+      ? 'New home solar enquiry: ' + v.name + (v.location ? ', ' + v.location : '')
+      : 'New website enquiry: ' + (v.company || v.name),
     htmlBody: html,
     name: 'SilverTouch Green website'
   };

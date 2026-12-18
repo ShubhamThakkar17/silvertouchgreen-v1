@@ -32,7 +32,7 @@
   <meta name="twitter:description" content="Silver Touch Green RE is a solar EPC company in India, providing sustainable &amp; cost-effective renewable energy solutions for residential and industrial clients." />
   <meta name="twitter:image" content="https://www.silvertouchgreen.com/assets/img/og-image.jpg" />
   <link rel="alternate" type="application/rss+xml" title="Watt's Up: Silver Touch Green RE energy news" href="watts-up.xml" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.silvertouchgreen.com/#org","name":"Silver Touch Green RE","legalName":"Silver Touch Green RE Private Limited","email":"info@silvertouchgreen.com","taxID":"24ABVCS4373D1Z1","identifier":{"@type":"PropertyValue","propertyID":"CIN","value":"U26109GJ2026PTC185331"},"address":{"@type":"PostalAddress","streetAddress":"100 Feet Ring, Prahlad Nagar Road, Jodhpur Char Rasta","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380015","addressCountry":"IN"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"info@silvertouchgreen.com","telephone":"+91 635 775 3301","areaServed":"IN"},"url":"https://www.silvertouchgreen.com/","logo":"https://www.silvertouchgreen.com/assets/img/silver-touch-green-re-logo-512.png","description":"Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.","areaServed":"IN","slogan":"Power in every hand.","sameAs":["https://x.com/silvertouchre","https://www.facebook.com/silvertouchgreen","https://www.instagram.com/silvertouchgreen/","https://www.linkedin.com/company/silver-touch-green-re"]},{"@type":"WebSite","@id":"https://www.silvertouchgreen.com/#website","url":"https://www.silvertouchgreen.com/","name":"Silver Touch Green RE","publisher":{"@id":"https://www.silvertouchgreen.com/#org"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.silvertouchgreen.com/#org","name":"Silver Touch Green RE","legalName":"Silver Touch Green RE Private Limited","email":"info@silvertouchgreen.com","taxID":"24ABVCS4373D1Z1","identifier":{"@type":"PropertyValue","propertyID":"CIN","value":"U26109GJ2026PTC185331"},"address":{"@type":"PostalAddress","streetAddress":"100 Feet Ring, Prahlad Nagar Road, Jodhpur Char Rasta","addressLocality":"Ahmedabad","addressRegion":"Gujarat","postalCode":"380015","addressCountry":"IN"},"contactPoint":{"@type":"ContactPoint","contactType":"sales","email":"info@silvertouchgreen.com","telephone":"+91 635 775 3301","areaServed":"IN"},"url":"https://www.silvertouchgreen.com/","logo":"https://www.silvertouchgreen.com/assets/img/silver-touch-green-re-logo-512.png","description":"Rooftop solar for homes in Gujarat, and renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.","areaServed":"IN","slogan":"Power in every hand.","sameAs":["https://x.com/silvertouchre","https://www.facebook.com/silvertouchgreen","https://www.instagram.com/silvertouchgreen/","https://www.linkedin.com/company/silver-touch-green-re"]},{"@type":"WebSite","@id":"https://www.silvertouchgreen.com/#website","url":"https://www.silvertouchgreen.com/","name":"Silver Touch Green RE","publisher":{"@id":"https://www.silvertouchgreen.com/#org"}}]}</script>
   <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" href="assets/img/favicon-48x48.png" type="image/png" sizes="48x48" />
   <link rel="icon" href="assets/img/favicon-96x96.png" type="image/png" sizes="96x96" />
@@ -46,6 +46,9 @@
   <link rel="stylesheet" href="assets/css/news.css" />
   <script>
     document.documentElement.classList.add('js');
+    // Gujarati / English pages (spans .l-gu and .l-en): Gujarati unless the visitor chose English.
+    // Set before paint so the other language never flashes. Stored by main.js (stg-lang).
+    (function () { var l = 'gu'; try { if (localStorage.getItem('stg-lang') === 'en') l = 'en'; } catch (e) {} document.documentElement.setAttribute('data-lang', l); })();
     // Arriving from another page of this site: start behind the transition curtain.
     try { if (sessionStorage.getItem('stg-pt')) { document.documentElement.classList.add('pt-enter'); sessionStorage.removeItem('stg-pt'); } } catch (e) {}
   </script>
@@ -106,6 +109,7 @@
           <div class="nav-drop">
             <button type="button" class="nav-drop-btn " aria-expanded="false" aria-controls="sol-menu">Solutions <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" /></svg></button>
             <div class="nav-menu" id="sol-menu">
+            <a href="residential-rooftop-solar.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V10l7-5.5 7 5.5v8Z" /><path d="M6.5 8.6 10 6l3.5 2.6M8 18v-4.5h4V18" /></svg><span><b>Rooftop solar for homes <em class="nm-status">Now</em></b><small>PM Surya Ghar subsidy help, for homes across Gujarat</small></span></a>
             <a href="commercial-industrial-solar.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" /></svg><span><b>C&amp;I solar EPC <em class="nm-status">Now</em></b><small>Rooftop and ground-mount systems for plants and commercial sites</small></span></a>
             <a href="public-infrastructure.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8 10 3.5 18 8ZM3.5 17.5h13M4.5 9.5v6M8 9.5v6M12 9.5v6M15.5 9.5v6" /></svg><span><b>Public infrastructure <em class="nm-status">Now</em></b><small>Compliant systems for government buildings and utilities</small></span></a>
             <a href="battery-storage.html" class=""><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="10" rx="1.5" /><path d="M15.5 8.5h2v4h-2M5.5 8.5v4M8.5 8.5v4M11.5 8.5v4" /></svg><span><b>Battery storage <em class="nm-status nm-status--soon">2027</em></b><small>Peak shaving, backup power and solar shifting</small></span></a>
@@ -131,6 +135,7 @@
     <a href="about.html">About</a>
     <div class="mm-group">
       <span class="mono">Solutions</span>
+      <a href="residential-rooftop-solar.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V10l7-5.5 7 5.5v8Z" /><path d="M6.5 8.6 10 6l3.5 2.6M8 18v-4.5h4V18" /></svg>Rooftop solar for homes <em class="nm-status">Now</em></a>
       <a href="commercial-industrial-solar.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" /></svg>C&amp;I solar EPC <em class="nm-status">Now</em></a>
       <a href="public-infrastructure.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8 10 3.5 18 8ZM3.5 17.5h13M4.5 9.5v6M8 9.5v6M12 9.5v6M15.5 9.5v6" /></svg>Public infrastructure <em class="nm-status">Now</em></a>
       <a href="battery-storage.html" class="mm-sub "><svg class="nm-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="10" rx="1.5" /><path d="M15.5 8.5h2v4h-2M5.5 8.5v4M8.5 8.5v4M11.5 8.5v4" /></svg>Battery storage <em class="nm-status nm-status--soon">2027</em></a>
@@ -173,16 +178,16 @@
           <svg class="ht-mark" viewBox="0 20 516 312" aria-hidden="true"><use href="#logo-mark" /></svg>
           <span>Power in <em>every hand.</em></span>
         </p>
-        <h1 id="hero-title" class="h-display split"><span class="h1-a">Renewable energy solutions</span> <span class="h1-b">for industrial, commercial and <span class="accent">government facilities</span></span></h1>
-        <p class="lede" data-reveal style="--i:3">Silver Touch Green RE designs and delivers bespoke renewable energy projects tailored to your site, electricity consumption and business goals. Count on us from start to finish, from feasibility and engineering to installation and commissioning.</p>
+        <h1 id="hero-title" class="h-display split"><span class="h1-a">Solar for your home,</span> <span class="h1-b">and renewable energy for <span class="accent">industry and business</span></span></h1>
+        <p class="lede" data-reveal style="--i:3">Rooftop solar for homes across Gujarat, with help on the PM Surya Ghar subsidy. And bespoke renewable energy projects for industrial, commercial and government sites, from feasibility and engineering to installation and commissioning.</p>
         <div class="hero-actions" data-reveal style="--i:4">
-          <a href="#contact" class="btn btn--amber">
+          <a href="residential-rooftop-solar.html" class="btn btn--amber">
             <span class="chip"><svg><use href="#i-arrow" /></svg></span>
-            <span class="roll"><span>Discuss your energy project</span><span aria-hidden="true">Discuss your energy project</span></span>
+            <span class="roll"><span>Solar for your home</span><span aria-hidden="true">Solar for your home</span></span>
           </a>
-          <a href="#solutions" class="btn btn--white">
+          <a href="commercial-industrial-solar.html" class="btn btn--white">
             <span class="chip"><svg><use href="#i-arrow" /></svg></span>
-            <span class="roll"><span>Explore our solutions</span><span aria-hidden="true">Explore our solutions</span></span>
+            <span class="roll"><span>Solar for your business</span><span aria-hidden="true">Solar for your business</span></span>
           </a>
         </div>
         <a href="battery-storage.html#dholera" class="hero-announce" data-reveal style="--i:5" data-launch-open aria-controls="launch-pop" aria-expanded="false">
@@ -215,8 +220,9 @@
         <svg id="hero-scene" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustrated landscape: a factory with rooftop solar, battery storage containers, a solar farm with wind turbines, a government building and a reservoir with floating solar panels."></svg>
       </div>
 
-      <!-- Phones: the landscape's five solution pins become a swipeable rail of large links -->
+      <!-- Phones: home solar, then the landscape's five solution pins, as a swipeable rail of large links -->
       <nav class="hero-rail" aria-label="Solutions in the picture">
+        <a href="residential-rooftop-solar.html"><svg class="hr-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 18V10l7-5.5 7 5.5v8Z" /><path d="M6.5 8.6 10 6l3.5 2.6M8 18v-4.5h4V18" /></svg>Solar for homes</a>
         <a href="commercial-industrial-solar.html"><svg class="hr-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" /></svg>C&amp;I rooftop solar</a>
         <a href="battery-storage.html"><svg class="hr-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5.5" width="13" height="10" rx="1.5" /><path d="M15.5 8.5h2v4h-2M5.5 8.5v4M8.5 8.5v4M11.5 8.5v4" /></svg>Battery storage</a>
         <a href="public-infrastructure.html"><svg class="hr-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 8 10 3.5 18 8ZM3.5 17.5h13M4.5 9.5v6M8 9.5v6M12 9.5v6M15.5 9.5v6" /></svg>Public facilities</a>
@@ -228,11 +234,61 @@
     <div class="marquee mono" aria-label="Built for">
       <div class="marquee-label">Built for</div>
       <div class="marquee-track" aria-hidden="true">
-        <span>Manufacturing plants</span><span>Warehouses</span><span>Commercial buildings</span><span>Government facilities</span><span>Municipal plants</span><span>Public utilities</span><span>Industrial water bodies</span>
-        <span>Manufacturing plants</span><span>Warehouses</span><span>Commercial buildings</span><span>Government facilities</span><span>Municipal plants</span><span>Public utilities</span><span>Industrial water bodies</span>
+        <span>Homes</span><span>Housing societies</span><span>Manufacturing plants</span><span>Warehouses</span><span>Commercial buildings</span><span>Government facilities</span><span>Municipal plants</span><span>Public utilities</span><span>Industrial water bodies</span>
+        <span>Homes</span><span>Housing societies</span><span>Manufacturing plants</span><span>Warehouses</span><span>Commercial buildings</span><span>Government facilities</span><span>Municipal plants</span><span>Public utilities</span><span>Industrial water bodies</span>
       </div>
-      <span class="sr-only">Manufacturing plants, warehouses, commercial buildings, government facilities, municipal plants, public utilities and industrial water bodies.</span>
+      <span class="sr-only">Homes, housing societies, manufacturing plants, warehouses, commercial buildings, government facilities, municipal plants, public utilities and industrial water bodies.</span>
     </div>
+
+    <!-- ============ START HERE: homes / business ============ -->
+    <section class="start-here sheet" aria-labelledby="start-title">
+      <div class="container">
+        <h2 id="start-title" class="start-title mono">Start here</h2>
+        <div class="start-grid">
+          <a class="start-card start-card--home" href="residential-rooftop-solar.html" data-reveal>
+            <div class="start-copy">
+              <span class="status"><span class="pulse"></span>For homes</span>
+              <h3>Rooftop solar for your home</h3>
+              <p class="start-gu" lang="gu">ઘર માટે રૂફટોપ સોલાર, સબસિડીમાં મદદ સાથે</p>
+              <p>Cut your electricity bill. We help with the PM Surya Ghar subsidy application, net metering and installation, in Ahmedabad, Gandhinagar and towns across Gujarat.</p>
+              <span class="start-go">Explore solar for homes<svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </div>
+            <svg class="ill" viewBox="0 0 220 150" aria-hidden="true">
+              <circle cx="186" cy="26" r="10" class="yf" />
+              <g class="spin" style="animation-duration:20s"><circle cx="186" cy="26" r="16" fill="none" stroke="var(--sun)" stroke-dasharray="2 3.5" /></g>
+              <path class="l" d="M8 134 H212" />
+              <rect class="f" x="54" y="72" width="112" height="62" />
+              <rect class="f" x="50" y="65" width="120" height="8" rx="1" />
+              <path class="l" d="M54 102 H166" />
+              <g class="s"><rect x="66" y="80" width="22" height="15" /><rect x="132" y="80" width="22" height="15" /><rect x="66" y="112" width="22" height="15" /></g>
+              <rect class="f" x="102" y="108" width="18" height="26" />
+              <path class="l" d="M60 65 V58 M84 65 V50 M94 65 V58 M118 65 V50 M128 65 V58 M152 65 V50" />
+              <rect class="pv glint" width="30" height="8" transform="translate(56 58) rotate(-14)" /><rect class="pv glint" width="30" height="8" transform="translate(90 58) rotate(-14)" style="--d:.25s" /><rect class="pv glint" width="30" height="8" transform="translate(124 58) rotate(-14)" style="--d:.5s" />
+            </svg>
+          </a>
+          <a class="start-card" href="commercial-industrial-solar.html" data-reveal style="--i:1">
+            <div class="start-copy">
+              <span class="status"><span class="pulse"></span>For business</span>
+              <h3>Solar for industry and business</h3>
+              <p>Rooftop and ground-mount solar for factories, warehouses and commercial buildings, designed around your consumption and delivered from feasibility to grid connection.</p>
+              <span class="start-go">Explore C&amp;I solar<svg aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </div>
+            <svg class="ill" viewBox="0 0 220 150" aria-hidden="true">
+              <path class="l" d="M8 134 H212" />
+              <path class="f" d="M30 134 V92 L30 70 L74 92 L74 70 L118 92 L118 70 L162 92 V134 Z" />
+              <rect class="pv glint" width="49" height="7" transform="translate(30 70) rotate(26.6)" /><rect class="pv glint" width="49" height="7" transform="translate(74 70) rotate(26.6)" style="--d:.2s" /><rect class="pv glint" width="49" height="7" transform="translate(118 70) rotate(26.6)" style="--d:.4s" />
+              <g class="s"><rect x="42" y="106" width="20" height="12" /><rect x="130" y="106" width="20" height="12" /></g>
+              <rect class="f" x="86" y="108" width="20" height="26" />
+              <path class="l" d="M196 134 V60 M186 68 H206 M188 78 H204" />
+              <path class="l g flow" d="M162 120 H196 V82" style="stroke-width:2" />
+              <rect class="f" x="10" y="20" width="62" height="38" rx="5" />
+              <g class="gf"><rect x="18" y="38" width="8" height="12" /><rect x="30" y="32" width="8" height="18" /><rect x="42" y="28" width="8" height="22" /><rect x="54" y="34" width="8" height="16" /></g>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
 
     <!-- ============ 01 CORE STRENGTHS ============ -->
     <section class="section sheet" id="strengths" aria-labelledby="strengths-title">
@@ -1181,7 +1237,7 @@
               </div>
               <span class="fq-or mono">or send us your details</span>
             </div>
-            <form id="enquiry-form" novalidate action="#" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbybiIRwXT5dBrS2jRH83w7fGjL4omZAZFeS4jCqRV0hsSTh8CnpU1t8jQBKR26QKXKudg/exec">
+            <form id="enquiry-form" data-form="enquiry" novalidate action="#" method="post" data-endpoint="https://script.google.com/macros/s/AKfycbybiIRwXT5dBrS2jRH83w7fGjL4omZAZFeS4jCqRV0hsSTh8CnpU1t8jQBKR26QKXKudg/exec">
               <div class="hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" /></div>
               <div class="form-grid">
                 <div class="field">
@@ -1207,11 +1263,13 @@
                 <div class="field full">
                   <label>Facility type <em>(optional)</em></label>
                   <div class="chips" role="group" aria-label="Facility type">
+                    <label><input type="radio" name="facility" value="Home / residential" /><span>Home / residential</span></label>
                     <label><input type="radio" name="facility" value="Industrial" /><span>Industrial</span></label>
                     <label><input type="radio" name="facility" value="Commercial" /><span>Commercial</span></label>
                     <label><input type="radio" name="facility" value="Government / public" /><span>Government / public</span></label>
                     <label><input type="radio" name="facility" value="Other" /><span>Other</span></label>
                   </div>
+                  <p class="field-hint" data-home-hint hidden>For your home, company is optional. Want help with the PM Surya Ghar subsidy? See <a href="residential-rooftop-solar.html">rooftop solar for homes</a>.</p>
                 </div>
                 <div class="field">
                   <label for="f-location">Project location</label>
@@ -1262,12 +1320,13 @@
             <svg class="brand-stack" viewBox="0 0 516 511" aria-hidden="true"><use href="#logo-stack" /></svg>
           </a>
           <p class="footer-tagline">Power in <em>every hand.</em> <span lang="gu">દરેક હાથમાં ઊર્જા</span></p>
-          <p style="margin-top:12px;max-width:34ch;font-size:14.5px">Renewable energy solutions for industrial, commercial and government facilities.</p>
+          <p style="margin-top:12px;max-width:34ch;font-size:14.5px">Rooftop solar for homes, and renewable energy for industrial, commercial and government facilities.</p>
         </div>
         <div class="footer-links">
           <div>
             <h4>Solutions</h4>
             <ul>
+              <li><a href="residential-rooftop-solar.html">Rooftop solar for homes</a></li>
               <li><a href="commercial-industrial-solar.html">C&amp;I solar EPC</a></li>
               <li><a href="public-infrastructure.html">Public infrastructure</a></li>
               <li><a href="battery-storage.html">Battery storage</a></li>

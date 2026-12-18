@@ -1,6 +1,11 @@
 # Enquiry form → Google Sheet + email
 
-Every enquiry from the website's contact form is added as a row in a Google Sheet, and an email with the details goes to `shubham.thakkar@silvertouchgreen.com`. Replying to that email goes straight to the person who enquired.
+Every enquiry from the website's two enquiry forms is added as a row in a Google Sheet, and an email with the details goes to `shubham.thakkar@silvertouchgreen.com`. Replying to that email goes straight to the person who enquired (when they gave an email).
+
+- **Business form** (`src/partials/contact.html`): name, company, email, phone, facility type, location, energy requirement, notes.
+- **Home form** (`src/partials/contact_residential.html`, on the residential rooftop solar page): uses the same columns. Company is `Home (residential)`, facility type is `Residential`, *Energy requirement* holds the monthly bill range, *Project location* holds the town or village with the PIN code, and *Notes* starts with the other answers, for example `Own house: Yes | Roof type: RCC | Size of interest: 3 kW | Language: Gujarati`. Email is optional on this form.
+
+The script accepts an enquiry with a name and either an email or a phone number.
 
 It runs on Google Apps Script, so it's free and the data stays in your own Google account. No other service is involved.
 
@@ -29,7 +34,7 @@ To test it, submit the form on the live site. A new row should appear in the **E
 ## Changing things later
 
 - **Recipients:** edit `NOTIFY_TO` at the top of `Code.gs`. Separate several addresses with commas.
-- **After editing the script:** go to **Deploy → Manage deployments**, edit the deployment and pick **New version**. The URL stays the same.
+- **After editing the script:** go to **Deploy → Manage deployments**, edit the existing deployment (pencil icon), set **Version** to **New version** and click **Deploy**. The URL stays the same. Do not use **New deployment**: that creates a new URL, and the website would keep posting to the old one.
 
 ## Troubleshooting
 

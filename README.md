@@ -1,6 +1,8 @@
 # Silver Touch Green RE: website
 
-Multipage marketing site for Silver Touch Green RE Pvt Ltd: home, about, and five solution pages. It is static HTML, CSS and JS. A small Python script assembles the pages from shared partials.
+Multipage marketing site for Silver Touch Green RE Pvt Ltd: home, about, and six solution pages. The two main focus areas are rooftop solar for homes (residential) and commercial & industrial (C&I) solar.
+
+> **Live preview, not the production site.** This repository is deployed as its own Vercel project, separate from www.silvertouchgreen.com. `vercel.json` sends `X-Robots-Tag: noindex` on every path so the preview stays out of search results. **Remove that `headers` block from `vercel.json` when this work is merged into the main site** (JSON has no comments, so the reminder lives here). It is static HTML, CSS and JS. A small Python script assembles the pages from shared partials.
 
 ## Build
 
@@ -24,12 +26,12 @@ Open http://localhost:8080.
 ## Structure
 
 ```
-index.html, about.html, commercial-industrial-solar.html, battery-storage.html,
+index.html, about.html, residential-rooftop-solar.html, commercial-industrial-solar.html, battery-storage.html,
 floating-solar.html, hybrid-solar-wind.html, public-infrastructure.html,
 watts-up.html, privacy.html, 404.html
                         Generated pages (do not edit directly)
 src/pages/              Page sources with hand-drawn inline SVG illustrations
-src/partials/           head, header (nav, logo symbols, transition curtain), contact, footer
+src/partials/           head, header (nav, logo symbols, transition curtain), contact, contact_residential, footer
 tools/build_site.py     Page assembler
 assets/css/styles.css   Design tokens, layout, illustration system and keyframes
 assets/css/pages.css    Inner pages: sub-hero, scroll stories, charts, roadmap, page transitions
@@ -38,7 +40,7 @@ assets/js/pages.js      Charts (SVG, hover tooltips, tab morphing), scroll stori
 assets/js/vendor/       GSAP 3.12.5 + ScrollTrigger (vendored, no CDN dependency)
 assets/img/brand/       Silver Touch Green RE logo kit: symbol, horizontal and stacked, each in full colour, black and white (SVG)
 assets/img/             Favicon, Apple touch icon, share image and raster logo
-assets/fonts/           Plus Jakarta Sans variable font (self-hosted, SIL Open Font License)
+assets/fonts/           Plus Jakarta Sans and Noto Sans Gujarati variable fonts (self-hosted, SIL Open Font License)
 ```
 
 ## Brand
@@ -79,12 +81,23 @@ The public company details (legal name, email, phone, registered office, CIN, GS
 
 | Page | Highlights |
 |------|------------|
+| Rooftop solar for homes | Gujarati first, with a Gujarati / English switch. House with tilted rooftop panels, a sun on its arc and a falling electricity bill; PM Surya Ghar explained in three cards; subsidy cards; system sizes with indicative units; six steps from survey to subsidy; why us; FAQ; and the home enquiry form. See "Residential page" below. |
 | About | Orbit of the five in-house stages around the mark; a contractor tangle vs. one accountable pipeline; mission and vision reveals; a five-step expansion roadmap that fills as you scroll. |
 | C&I solar EPC | Plant with a sawtooth rooftop array, open-ground array and a live grid/solar supply mix; a chart of a production-shift load against rooftop solar; the five-step pathway from consumption audit to grid connection. Copy is drawn from the homepage and About documents. |
 | Public infrastructure | Civic campus with a ticking compliance checklist and rotating clarifiers; a 24-hour chart of a treatment plant's load against solar; a five-step delivery story. |
 | Battery storage | Day/night BESS cycle; animated outage, voltage-sag and tariff-peak threat cards; a chart with three tabs (peak shaving, backup during an outage, solar self-consumption); a five-step engineering story. |
 | Hybrid solar + wind | Sun arc, gusts and turbines feeding an output meter; a chart that morphs between calm, windy and mixed days; a four-step planning story. |
 | Floating solar | Reservoir cross-section with floats, moorings and an underwater cable; heat, cooling and evaporation cards; a five-step process story built on the cross-section. |
+
+## Residential page (rooftop solar for homes)
+
+`src/pages/residential-rooftop-solar.html` (`slug` and `active` `res`) is for home owners in Ahmedabad, Gandhinagar and Tier 2/3 towns of Gujarat.
+
+- **Figures:** every subsidy amount, the last date to apply and the indicative units per month come from `RESIDENTIAL` in `tools/build_site.py`. They still need final confirmation: change them there and rebuild.
+- **Two languages:** every text is written twice, `<span class="l-gu" lang="gu">` and `<span class="l-en">`. Gujarati shows by default. The switch in the hero stores the choice in `localStorage` (`stg-lang`); the inline script in `src/partials/head.html` sets `html[data-lang]` before paint, so the other language never flashes. Select options and placeholders carry `data-gu` / `data-en` (`data-ph-gu` / `data-ph-en`) and are swapped by `main.js`. A page with `"bilingual": true` in its front matter preloads the Gujarati font.
+- **Gujarati font:** Plus Jakarta Sans has no Gujarati glyphs, so `assets/fonts/NotoSansGujarati-Variable.woff2` (Noto Sans Gujarati, SIL OFL, from `@fontsource-variable/noto-sans-gujarati`) follows it in `--font-display`, with a Gujarati-only `unicode-range`.
+- **Enquiry form:** `"contact_form": "residential"` picks `src/partials/contact_residential.html`. It posts to the same Apps Script and sheet columns as the business form (see `integrations/google-sheets/README.md`). `"whatsapp": "home"` gives every WhatsApp link on the page a home-solar opening message (`ORG["whatsapp_message_home"]`), and `"nav_cta"` changes the nav button label.
+- **Wording rules:** plain, warm language; no slogans built around "chhat"; no political references, PM photos or government logos, and nothing implying we are a government body; no partner company names; no referral or "earn" scheme.
 
 ## Watt's Up (news & PR)
 

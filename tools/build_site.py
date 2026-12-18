@@ -40,7 +40,58 @@ ORG = {
     "gstin": "24ABVCS4373D1Z1",
     # WhatsApp click-to-chat uses "phone"; this line is filled in for the visitor
     "whatsapp_message": "Hello Silver Touch Green RE, I would like to discuss an energy project.",
+    # Opening line for pages with "whatsapp": "home" in their front matter (residential page)
+    "whatsapp_message_home": "નમસ્તે Silver Touch Green RE, મારે ઘર માટે રૂફટોપ સોલાર વિશે જાણવું છે. / Hello, I would like to know about rooftop solar for my home.",
 }
+
+# Residential rooftop solar (PM Surya Ghar: Muft Bijli Yojana + Gujarat's additional
+# support). Every figure on residential-rooftop-solar.html comes from here.
+# STILL TO BE CONFIRMED before launch: subsidy amounts, last date and units per month.
+RESIDENTIAL = {
+    "small_kw": "2.18",              # Gujarat's additional support applies up to this size
+    "subsidy_small_open": 97290,     # up to 2.18 kW, OPEN category (Rs)
+    "subsidy_small_scst": 102695,    # up to 2.18 kW, SC/ST category (Rs)
+    "subsidy_3kw": 78000,            # 3 kW and above (Rs)
+    "subsidy_hero": 102000,          # rounded "up to" figure for the hero chip (Nisharg, 11 Dec)
+    "last_date_en": "31 March 2027",
+    "last_date_gu": "31 માર્ચ 2027",
+    # Indicative generation in Gujarat, units (kWh) per month
+    "units_small": 260,
+    "units_3kw": 360,
+    "units_5kw": 600,
+}
+
+
+def inr(n):
+    """Indian digit grouping: 102695 -> 1,02,695"""
+    s = str(int(n))
+    if len(s) <= 3:
+        return s
+    head, tail = s[:-3], s[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    if head:
+        groups.insert(0, head)
+    return ",".join(groups + [tail])
+
+
+def residential_values():
+    r = RESIDENTIAL
+    return {
+        "res_kw_small": r["small_kw"],
+        "res_sub_open": "&#8377;" + inr(r["subsidy_small_open"]),
+        "res_sub_scst": "&#8377;" + inr(r["subsidy_small_scst"]),
+        "res_sub_3kw": "&#8377;" + inr(r["subsidy_3kw"]),
+        "res_sub_hero": "&#8377;" + inr(r["subsidy_hero"]),
+        "res_sub_max": "&#8377;" + inr(max(r["subsidy_small_open"], r["subsidy_small_scst"], r["subsidy_3kw"])),
+        "res_last_date_en": esc(r["last_date_en"]),
+        "res_last_date_gu": esc(r["last_date_gu"]),
+        "res_units_small": str(r["units_small"]),
+        "res_units_3kw": str(r["units_3kw"]),
+        "res_units_5kw": str(r["units_5kw"]),
+    }
 
 # Brand tagline: home hero pill, footer (with Gujarati), footer bar, home meta
 # description and the Organization JSON-LD slogan. "lead" + "accent" make the
@@ -76,6 +127,10 @@ def social_html():
     )
 
 
+def wa_link(message):
+    return "https://wa.me/" + re.sub(r"\D", "", ORG["phone"]) + "?text=" + quote(message)
+
+
 def org_values():
     return {
         "org_legal": esc(ORG_NAME),
@@ -83,8 +138,7 @@ def org_values():
         "org_phone": esc(ORG["phone"]),
         "org_tel": "tel:" + re.sub(r"[^+\d]", "", ORG["phone"]),
         # WhatsApp click-to-chat on the same number, with a short opening line filled in
-        "org_whatsapp": "https://wa.me/" + re.sub(r"\D", "", ORG["phone"])
-        + "?text=" + quote(ORG["whatsapp_message"]),
+        "org_whatsapp": wa_link(ORG["whatsapp_message"]),
         "org_address_html": f'{esc(ORG["street"])},<br />{esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_address_text": f'{esc(ORG["street"])}, {esc(ORG["locality"])}, {esc(ORG["region"])} {esc(ORG["postcode"])}, India',
         "org_cin": esc(ORG["cin"]),
@@ -99,12 +153,13 @@ def org_values():
 
 
 # Which nav item each page highlights
-ACTIVE_KEYS = ["home", "about", "solutions", "ci", "public", "bess", "hybrid", "fpv", "news"]
-SOLUTION_PAGES = {"ci", "public", "bess", "hybrid", "fpv"}
+ACTIVE_KEYS = ["home", "about", "solutions", "res", "ci", "public", "bess", "hybrid", "fpv", "news"]
+SOLUTION_PAGES = {"res", "ci", "public", "bess", "hybrid", "fpv"}
 
 # Breadcrumb names (solution pages sit under "Solutions")
 CRUMBS = {
     "about.html": "About us",
+    "residential-rooftop-solar.html": "Rooftop solar for homes",
     "commercial-industrial-solar.html": "C&I solar EPC",
     "public-infrastructure.html": "Public infrastructure",
     "battery-storage.html": "Battery storage",
@@ -224,7 +279,7 @@ def jsonld(meta, news):
         },
         "url": SITE + "/",
         "logo": SITE + "/assets/img/silver-touch-green-re-logo-512.png",
-        "description": "Renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
+        "description": "Rooftop solar for homes in Gujarat, and renewable energy EPC for industrial, commercial and government facilities in India: C&I solar, public infrastructure, battery storage, hybrid solar-wind and floating solar.",
         "areaServed": "IN",
         "slogan": TAGLINE_TEXT,
         "sameAs": [url for _, _, url, _ in SOCIAL],
@@ -291,6 +346,8 @@ def write_rss(news):
 
 
 RELATED = [
+    ("res", "residential-rooftop-solar.html", "Rooftop solar for homes", "Solar for your home, with help on the PM Surya Ghar subsidy",
+     '<path d="M3 18V10l7-5.5 7 5.5v8Z" /><path d="M6.5 8.6 10 6l3.5 2.6M8 18v-4.5h4V18" />'),
     ("ci", "commercial-industrial-solar.html", "C&amp;I solar EPC", "Rooftop and ground-mount systems for plants and commercial sites",
      '<path d="M2 18V9l4 2.5V9l4 2.5V9l4 2.5V5h3v13Z" /><path d="M5 6.5l3-1.5M10 6.5l3-1.5" />'),
     ("public", "public-infrastructure.html", "Public infrastructure", "Compliant systems for government buildings and utilities",
@@ -376,13 +433,22 @@ def build():
         }
         values.update(blocks)
         values.update(org_values())
+        values.update(residential_values())
+        if meta.get("whatsapp") == "home":
+            values["org_whatsapp"] = wa_link(ORG["whatsapp_message_home"])
+        values["nav_cta"] = meta.get("nav_cta", "Discuss your energy project")
+        # Gujarati / English pages: fetch the Gujarati font early (it only loads for Gujarati text)
+        values["font_preload"] = ('  <link rel="preload" href="assets/fonts/NotoSansGujarati-Variable.woff2" as="font" type="font/woff2" crossorigin />\n'
+                                  if meta.get("bilingual") else "")
         metas.append(meta)
         for key in ACTIVE_KEYS:
             on = key == active or (key == "solutions" and active in SOLUTION_PAGES)
             values["act_" + key] = "is-active" if on else ""
 
         values["related"] = related_html(active)
-        values["contact"] = render(partials["contact"], values)
+        # "contact_form": "residential" picks src/partials/contact_residential.html
+        form = meta.get("contact_form")
+        values["contact"] = render(partials["contact_" + form if form else "contact"], values)
         head = render(partials["head"], values)
         if meta.get("noindex"):
             head = head.replace('<meta name="robots" content="index, follow, max-image-preview:large" />', '<meta name="robots" content="noindex" />')

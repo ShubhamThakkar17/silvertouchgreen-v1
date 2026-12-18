@@ -34,6 +34,7 @@
      ------------------------------------------------------------------ */
   $$(".split").forEach(function (el) {
     var i = 0;
+    var counts = {}; // Gujarati / English copies (.l-gu, .l-en) each count their words from 0
     (function walk(node) {
       Array.prototype.slice.call(node.childNodes).forEach(function (child) {
         if (child.nodeType === 3) {
@@ -52,11 +53,47 @@
           });
           node.replaceChild(frag, child);
         } else if (child.nodeType === 1) {
-          walk(child);
+          var lang = child.classList.contains("l-gu") ? "gu" : child.classList.contains("l-en") ? "en" : "";
+          if (lang) {
+            var outer = i;
+            i = counts[lang] || outer;
+            walk(child);
+            counts[lang] = i;
+            i = outer;
+          } else {
+            walk(child);
+          }
         }
       });
     })(el);
   });
+
+  /* ------------------------------------------------------------------
+     Gujarati / English switch (pages with .l-gu and .l-en copies).
+     head.html sets html[data-lang] before paint from localStorage "stg-lang";
+     Gujarati is the default.
+     ------------------------------------------------------------------ */
+  function currentLang() { return document.documentElement.getAttribute("data-lang") === "en" ? "en" : "gu"; }
+  (function langSwitch() {
+    var btns = $$("[data-set-lang]");
+    if (!btns.length) return;
+    function apply(l) {
+      document.documentElement.setAttribute("data-lang", l);
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-set-lang") === l ? "true" : "false"); });
+      // Text that cannot hold both copies: select options and placeholders
+      $$("option[data-" + l + "]").forEach(function (o) { o.textContent = o.getAttribute("data-" + l); });
+      $$("[data-ph-" + l + "]").forEach(function (f) { f.setAttribute("placeholder", f.getAttribute("data-ph-" + l)); });
+      if (hasGsap) ScrollTrigger.refresh();
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var l = b.getAttribute("data-set-lang");
+        try { localStorage.setItem("stg-lang", l); } catch (e) {}
+        apply(l);
+      });
+    });
+    apply(currentLang());
+  })();
 
   /* ------------------------------------------------------------------
      Reveal on scroll
@@ -140,7 +177,7 @@
     var root = document.documentElement;
     var label = $(".pt-label");
     var PAGE_NAMES = {
-      "index.html": "Home", "about.html": "About us", "watts-up.html": "Watt's Up", "commercial-industrial-solar.html": "C&I solar EPC", "public-infrastructure.html": "Public infrastructure",
+      "index.html": "Home", "about.html": "About us", "residential-rooftop-solar.html": "Rooftop solar for homes", "watts-up.html": "Watt's Up", "commercial-industrial-solar.html": "C&I solar EPC", "public-infrastructure.html": "Public infrastructure",
       "battery-storage.html": "Battery storage", "hybrid-solar-wind.html": "Hybrid solar + wind", "floating-solar.html": "Floating solar",
       "privacy.html": "Privacy notice"
     };
@@ -839,34 +876,135 @@
   (function form() {
     var formEl = $("#enquiry-form"), card = $("#form-card");
     if (!formEl) return;
+    // Pages in Gujarati and English (data-bilingual) show each message in both, one visible at a time
+    var bilingual = formEl.hasAttribute("data-bilingual");
+    var filled = function (v) { return !!v; };
+    // Each rule gets the trimmed value and the field, and returns "" or a message ({ en, gu }).
+    // Rules for fields a form doesn't have are skipped, and an optional (not required) field
+    // that is left empty passes. data-msg-en / data-msg-gu on a field override the message.
     var rules = {
-      name: function (v) { return v ? "" : "Please enter your name."; },
-      company: function (v) { return v ? "" : "Please enter your company."; },
-      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : "Please enter a valid email address."; },
-      phone: function (v) { return v.replace(/[^\d]/g, "").length >= 7 ? "" : "Please enter a valid phone number."; },
-      location: function (v) { return v ? "" : "Please tell us where the project is."; },
-      energy: function (v) { return v ? "" : "Please share an approximate energy requirement."; }
+      name: function (v) { return filled(v) ? "" : { en: "Please enter your name.", gu: "કૃપા કરીને તમારું નામ લખો." }; },
+      company: function (v) { return filled(v) ? "" : { en: "Please enter your company." }; },
+      email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "" : { en: "Please enter a valid email address.", gu: "કૃપા કરીને સાચું ઇમેઇલ લખો." }; },
+      phone: function (v, el) {
+        var d = v.replace(/[^\d]/g, "");
+        if (el.hasAttribute("data-mobile")) {
+          // Indian mobile: 10 digits starting 6-9, with or without +91 / 0
+          d = d.replace(/^(?:91|0)(?=\d{10}$)/, "");
+          return /^[6-9]\d{9}$/.test(d) ? "" : { en: "Please enter a 10-digit mobile number.", gu: "કૃપા કરીને 10 અંકનો મોબાઇલ નંબર લખો." };
+        }
+        return d.length >= 7 ? "" : { en: "Please enter a valid phone number." };
+      },
+      location: function (v) { return filled(v) ? "" : { en: "Please tell us where the project is.", gu: "કૃપા કરીને શહેર કે ગામનું નામ લખો." }; },
+      pin: function (v) { return /^[1-9]\d{5}$/.test(v.replace(/\s/g, "")) ? "" : { en: "Please enter a 6-digit PIN code.", gu: "કૃપા કરીને 6 અંકનો પિન કોડ લખો." }; },
+      energy: function (v) { return filled(v) ? "" : { en: "Please share an approximate energy requirement." }; },
+      own_house: function (v) { return filled(v) ? "" : { en: "Please choose yes or no.", gu: "કૃપા કરીને હા કે ના પસંદ કરો." }; }
     };
-    function check(input) {
-      var rule = rules[input.name];
-      if (!rule) return true;
-      var msg = rule(input.value.trim());
-      var field = input.closest(".field");
-      field.classList.toggle("has-error", !!msg);
-      $(".err", field).textContent = msg;
-      input.setAttribute("aria-invalid", msg ? "true" : "false");
+    // The form control for a name (radio groups come back as a RadioNodeList)
+    function control(name) {
+      var el = formEl.elements[name];
+      if (!el) return null;
+      var first = el.tagName ? el : el[0];
+      if (!first || first.type === "hidden") return null;
+      return { el: el, first: first, value: String(el.value || "").trim() };
+    }
+    function show(errEl, msg) {
+      errEl.textContent = "";
+      if (!msg) return;
+      if (typeof msg === "string") msg = { en: msg };
+      if (bilingual && msg.gu) {
+        var gu = document.createElement("span"); gu.className = "l-gu"; gu.lang = "gu"; gu.textContent = msg.gu;
+        var en = document.createElement("span"); en.className = "l-en"; en.textContent = msg.en;
+        errEl.appendChild(gu); errEl.appendChild(en);
+      } else {
+        errEl.textContent = msg.en;
+      }
+    }
+    function check(name) {
+      var rule = rules[name], c = control(name);
+      if (!rule || !c) return true;
+      var msg = "";
+      if (c.value || c.first.required) {
+        msg = rule(c.value, c.first);
+        if (msg && (c.first.hasAttribute("data-msg-en") || c.first.hasAttribute("data-msg-gu"))) {
+          msg = { en: c.first.getAttribute("data-msg-en") || msg.en, gu: c.first.getAttribute("data-msg-gu") || msg.gu };
+        }
+      }
+      var field = c.first.closest(".field");
+      if (field) {
+        field.classList.toggle("has-error", !!msg);
+        var errEl = $(".err", field);
+        if (errEl) show(errEl, msg);
+      }
+      // radio groups carry aria-invalid on their group
+      var target = c.first.type === "radio" ? (c.first.closest("[role=radiogroup]") || c.first) : c.first;
+      target.setAttribute("aria-invalid", msg ? "true" : "false");
       return !msg;
     }
-    $$("input", formEl).forEach(function (input) {
-      input.addEventListener("blur", function () { if (input.value) check(input); });
-      input.addEventListener("input", function () { if (input.closest(".has-error")) check(input); });
+    $$("input, select, textarea", formEl).forEach(function (input) {
+      var name = input.name;
+      if (!rules[name]) return;
+      input.addEventListener("blur", function () { if (input.value && input.type !== "radio") check(name); });
+      input.addEventListener("input", function () { if (input.closest(".has-error")) check(name); });
+      input.addEventListener("change", function () { if (input.closest(".has-error")) check(name); });
     });
+
+    // Answers with no sheet column of their own: data-note fields go into "notes"
+    // ("Own house: Yes | Roof type: RCC"), data-merge fields are appended to another field.
+    function encode() {
+      var body = new URLSearchParams(new FormData(formEl));
+      var extras = [], seen = {};
+      $$("[data-note]", formEl).forEach(function (input) {
+        var name = input.name;
+        if (seen[name]) return;
+        seen[name] = true;
+        var c = control(name);
+        if (c && c.value) extras.push(input.getAttribute("data-note") + ": " + c.value);
+        body.delete(name);
+      });
+      $$("[data-merge]", formEl).forEach(function (input) {
+        var target = input.getAttribute("data-merge"), v = input.value.trim();
+        if (v) body.set(target, (body.get(target) || "") + " (" + (input.getAttribute("data-merge-label") || input.name) + " " + v + ")");
+        body.delete(input.name);
+      });
+      if (bilingual) extras.push("Language: " + (currentLang() === "gu" ? "Gujarati" : "English"));
+      var own = (body.get("notes") || "").trim();
+      if (extras.length) body.set("notes", extras.join(" | ") + (own ? "\n" + own : ""));
+      body.append("page", location.href);
+      return body;
+    }
+    // "Continue on WhatsApp" after sending: open the chat with the enquiry named
+    function continueOnWhatsApp() {
+      var link = $("[data-wa-continue]", card);
+      if (!link) return;
+      var name = (formEl.elements.name && formEl.elements.name.value.trim()) || "";
+      var town = (formEl.elements.location && formEl.elements.location.value.trim()) || "";
+      var text = currentLang() === "gu"
+        ? "નમસ્તે, મેં હમણાં વેબસાઇટ પર ઘર માટે સોલારની પૂછપરછ મોકલી છે." + (name ? " નામ: " + name + "." : "") + (town ? " શહેર/ગામ: " + town + "." : "")
+        : "Hello, I just sent an enquiry on your website about solar for my home." + (name ? " Name: " + name + "." : "") + (town ? " Town: " + town + "." : "");
+      link.href = link.href.split("?")[0] + "?text=" + encodeURIComponent(text);
+    }
+
+    // Main enquiry form: choosing "Home / residential" makes Company optional
+    // and points to the homes page.
+    var homeHint = $("[data-home-hint]", formEl);
+    var companyEl = formEl.elements.company;
+    if (homeHint && companyEl && companyEl.tagName) {
+      $$("input[name=facility]", formEl).forEach(function (r) {
+        r.addEventListener("change", function () {
+          var home = /^Home/.test(r.value) && r.checked;
+          companyEl.required = !home;
+          homeHint.hidden = !home;
+          if (home) check("company");
+        });
+      });
+    }
+
     formEl.addEventListener("submit", function (e) {
       e.preventDefault();
       var firstBad = null;
       Object.keys(rules).forEach(function (name) {
-        var input = formEl.elements[name];
-        if (!check(input) && !firstBad) firstBad = input;
+        if (!check(name) && !firstBad) firstBad = control(name).first;
       });
       if (firstBad) { firstBad.focus(); return; }
 
@@ -879,19 +1017,27 @@
       setBusy(true);
       if (errorEl) errorEl.hidden = true;
       var endpoint = formEl.getAttribute("data-endpoint");
-      // On success, go to the thank-you page so the submission can be tracked as a
-      // conversion (GA4 via Google Tag Manager). The in-page "sent" state stays as a
-      // fallback in case navigation is blocked.
+      // Every successful send pushes "enquiry_submitted" to the dataLayer, so Google
+      // Tag Manager can count it as a conversion. The main enquiry form then goes to
+      // the thank-you page (also trackable as a page view). The homes form stays on
+      // the page instead, because its success panel offers "Continue on WhatsApp".
+      var formType = formEl.getAttribute("data-form") || "enquiry";
       var done = function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: "enquiry_submitted", form_type: formType });
         card.classList.add("is-sent");
+        if ($("[data-wa-continue]", card)) {
+          continueOnWhatsApp();
+          var ok = $(".form-success", card);
+          if (ok) { ok.setAttribute("tabindex", "-1"); ok.focus({ preventScroll: true }); card.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" }); }
+          return;
+        }
         window.location.assign("/thank-you.html");
       };
       if (endpoint) {
         // URL-encoded body: a "simple" CORS request that Google Apps Script
         // (and services such as Formspree) read without a preflight.
-        var body = new URLSearchParams(new FormData(formEl));
-        body.append("page", location.href);
-        fetch(endpoint, { method: "POST", body: body, headers: { Accept: "application/json" } })
+        fetch(endpoint, { method: "POST", body: encode(), headers: { Accept: "application/json" } })
           .then(function (r) {
             if (!r.ok) throw new Error(r.status);
             return r.json().catch(function () { return { ok: true }; });
@@ -921,6 +1067,7 @@
     var wa = $(".wa-float");
     if (!wa) return;
     var footer = $(".footer");
+    var formCard = $("#form-card");
     var phone = window.matchMedia("(max-width: 700px)");
     var typing = false;
     var ticking = false;
@@ -939,6 +1086,13 @@
         }
       }
       wa.style.setProperty("--wa-lift", Math.round(lift) + "px");
+      // Never cover the enquiry form (the card has its own WhatsApp button)
+      if (!away && formCard) {
+        var c = formCard.getBoundingClientRect();
+        var size = wa.offsetWidth, right = window.innerWidth - parseFloat(getComputedStyle(wa).right);
+        var bottom = vh - parseFloat(getComputedStyle(wa).bottom) - lift;
+        if (c.top < bottom && c.bottom > bottom - size && c.left < right && c.right > right - size) away = true;
+      }
       wa.classList.toggle("is-away", away);
     }
     function queue() {
