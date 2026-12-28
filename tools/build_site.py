@@ -154,13 +154,17 @@ def org_values():
 
 # Which nav item each page highlights
 ACTIVE_KEYS = ["home", "about", "solutions", "res", "ci", "public", "bess", "hybrid", "fpv", "news"]
-SOLUTION_PAGES = {"res", "ci", "public", "bess", "hybrid", "fpv"}
+SOLUTION_PAGES = {"res", "ci", "ind", "public", "bess", "hybrid", "fpv"}
 
 # Breadcrumb names (solution pages sit under "Solutions")
 CRUMBS = {
     "about.html": "About us",
     "residential-rooftop-solar.html": "Rooftop solar for homes",
     "commercial-industrial-solar.html": "C&I solar EPC",
+    "industrial-solar-epc.html": "Industrial solar EPC",
+    "solar-epc-ahmedabad.html": "Solar EPC in Ahmedabad",
+    "solar-epc-vadodara.html": "Solar EPC in Vadodara",
+    "solar-epc-bengaluru.html": "Solar EPC in Bengaluru",
     "public-infrastructure.html": "Public infrastructure",
     "battery-storage.html": "Battery storage",
     "hybrid-solar-wind.html": "Hybrid solar + wind",
@@ -292,6 +296,14 @@ def jsonld(meta, news):
             crumbs.append({"@type": "ListItem", "position": 2, "name": "Solutions", "item": SITE + "/#solutions"})
         crumbs.append({"@type": "ListItem", "position": len(crumbs) + 1, "name": CRUMBS.get(file, meta["title"]), "item": page_url(file)})
         graph.append({"@type": "BreadcrumbList", "itemListElement": crumbs})
+    if meta.get("faq"):
+        graph.append({
+            "@type": "FAQPage",
+            "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                for q, a in meta["faq"]
+            ],
+        })
     if file == "watts-up.html":
         graph.append({
             "@type": "CollectionPage",
@@ -374,6 +386,16 @@ def related_html(active):
     return '<div class="related">' + "".join(cards[:4]) + "</div>"
 
 
+def faq_html(items):
+    """FAQ accordion from a page's "faq" front matter: [["question", "answer"], ...].
+    The same list feeds the FAQPage JSON-LD, so the page and the schema never drift."""
+    return "\n".join(
+        f'          <details>\n            <summary>{esc(q)}</summary>\n'
+        f'            <div class="faq-a"><p>{esc(a)}</p></div>\n          </details>'
+        for q, a in items
+    )
+
+
 def root_links(page):
     """Make relative href/src values root-absolute. The 404 page is served at any
     depth (/a/b/missing), where "assets/..." or "about.html" would not resolve."""
@@ -446,6 +468,7 @@ def build():
             values["act_" + key] = "is-active" if on else ""
 
         values["related"] = related_html(active)
+        values["faq"] = faq_html(meta.get("faq", []))
         # "contact_form": "residential" picks src/partials/contact_residential.html
         form = meta.get("contact_form")
         values["contact"] = render(partials["contact_" + form if form else "contact"], values)
